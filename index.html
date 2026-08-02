@@ -284,6 +284,18 @@
   }
   .action-text strong { color: #1a1a2e; }
 
+  /* 未实施（灰色处理） */
+  .action-list li.is-pending { color: #b0b4bd; }
+  .action-list li.is-pending .action-text strong { color: #9aa0aa; }
+  .action-list li.is-pending .action-icon { filter: grayscale(1); opacity: .5; }
+  .pending-tag {
+    display: inline-block; margin-left: 8px;
+    font-size: 11px; font-weight: 700; color: #9aa0aa;
+    background: #f3f4f6; border: 1px dashed #d1d5db;
+    border-radius: 6px; padding: 1px 7px;
+    vertical-align: 2px; letter-spacing: .5px;
+  }
+
   /* B 端：大类分组 */
   .b-group { margin-bottom: 14px; }
   .b-group:last-child { margin-bottom: 0; }
@@ -538,7 +550,7 @@
       <ul class="action-list">
         <li><span class="action-icon">🎨</span><span class="action-text"><strong>活动视觉联动</strong>：让商家 / 达人在前端素材、直播间 / 落地页、商品展示中展示并提及</span></li>
         <li><span class="action-icon">🎬</span><span class="action-text"><strong>达人活动</strong>：达人拍摄活动宣传视频，且在直播间内宣传</span></li>
-        <li><span class="action-icon">📣</span><span class="action-text"><strong>节点营销</strong>：方案营销部节点营销传播资源与聚合页</span></li>
+        <li class="is-pending"><span class="action-icon">📣</span><span class="action-text"><strong>节点营销</strong>：方案营销部节点营销传播资源与聚合页<span class="pending-tag">未实施</span></span></li>
       </ul>
     </div>
     <div class="col col-b">
