@@ -75,9 +75,17 @@
   .three-blocks {
     display: flex;
     gap: 30px;
-    padding: 24px 60px 110px;
+    padding: 24px 60px 560px;
     align-items: stretch;
     position: relative;
+  }
+  /* 数据源色块组（绝对定位，由 JS 对齐到「选品建议」下方） */
+  .ds-group {
+    position: absolute;
+    display: flex;
+    gap: 16px;
+    z-index: 6;
+    transform: translateX(-50%);
   }
   /* 配合关系箭头层 */
   .flow-arrows {
@@ -175,6 +183,7 @@
   .chip-rose { background: #fce7f3; color: #9d174d; border: 1px solid #f9a8d4; }
   .chip-red { background: #fee2e2; color: #991b1b; border: 1px solid #fca5a5; }
   .chip-cyan { background: #cffafe; color: #155e75; border: 1px solid #67e8f9; }
+  .chip-teal { background: #ccfbf1; color: #115e59; border: 1px solid #5eead4; }
 
   /* ===== Customer block ===== */
   .customer-section {
@@ -214,10 +223,11 @@
     box-shadow: 0 2px 6px rgba(0,0,0,0.05);
   }
   .b-chip strong { color: #1e3a5f; font-weight: 800; }
-  /* Connector arrow */
+  /* Connector arrow：AMS → 客户（向上） */
   .connector {
     text-align: center;
-    padding: 6px 0 2px;
+    padding: 4px 0 0;
+    line-height: 0;
   }
   .connector-line {
     display: inline-block;
@@ -267,7 +277,27 @@
   }
   .col-c .action-num { background: #3b82f6; }
   .col-b .action-num { background: #f59e0b; }
+  .action-icon {
+    flex-shrink: 0; width: 22px;
+    font-size: 15px; line-height: 1.6;
+    text-align: center;
+  }
   .action-text strong { color: #1a1a2e; }
+
+  /* B 端：大类分组 */
+  .b-group { margin-bottom: 14px; }
+  .b-group:last-child { margin-bottom: 0; }
+  .b-group-label {
+    display: inline-flex; align-items: center; gap: 6px;
+    font-size: 15px; font-weight: 800; color: #b45309;
+    background: #fffbeb; border: 1px solid #fde68a;
+    border-radius: 8px; padding: 4px 12px; margin-bottom: 6px;
+  }
+  .b-group .action-list li { padding: 6px 0 6px 2px; }
+  .b-dot {
+    flex-shrink: 0; width: 8px; height: 8px; border-radius: 50%;
+    background: #f59e0b; margin-top: 8px;
+  }
 
   /* ===== Problems ===== */
   .problems {
@@ -286,6 +316,54 @@
   .corner-label { position: absolute; font-size: 11px; color: #c0c4cc; letter-spacing: 1px; z-index: 0; }
   .corner-bl { bottom: 14px; left: 28px; }
   .corner-br { bottom: 14px; right: 28px; }
+
+  /* ===== Tabs ===== */
+  .tabs {
+    position: sticky; top: 41px; z-index: 99;
+    background: rgba(255,255,255,0.95);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid #e2e6ed;
+    padding: 10px 20px;
+    display: flex; gap: 8px; flex-wrap: wrap; align-items: center;
+  }
+  .tabs .tabs-label { font-size: 12px; color: #9ca3af; margin-right: 4px; }
+  .tab {
+    background: #fff; border: 1px solid #d1d5db; border-radius: 20px;
+    padding: 7px 16px; font-size: 13px; font-weight: 600; color: #4b5563;
+    cursor: pointer; transition: all .15s;
+  }
+  .tab:hover { border-color: #6366f1; color: #4f46e5; }
+  .tab.active { background: #6366f1; border-color: #6366f1; color: #fff; }
+  /* 非当前视图涉及的色块淡化 */
+  .dim { opacity: .28; filter: grayscale(0.5); transition: opacity .2s; }
+
+  /* 说明卡片（达人组下方"目前能做的事情"） */
+  .note-card {
+    position: absolute;
+    transform: translateX(-50%);
+    z-index: 6;
+    background: #f0fdfa;
+    border: 1.5px solid #5eead4;
+    border-radius: 12px;
+    padding: 12px 18px;
+    box-shadow: 0 3px 10px rgba(13,148,136,0.12);
+    white-space: nowrap;
+  }
+  .note-title {
+    font-size: 13px; font-weight: 800; color: #0f766e;
+    letter-spacing: 1px; margin-bottom: 6px;
+  }
+  .note-item {
+    display: flex; gap: 8px; align-items: flex-start;
+    font-size: 13px; color: #115e59; line-height: 1.7;
+  }
+  .note-num {
+    flex-shrink: 0; width: 17px; height: 17px; border-radius: 50%;
+    background: #0d9488; color: #fff;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 10px; font-weight: 700; margin-top: 3px;
+  }
+  .note-item strong { color: #0f766e; }
 </style>
 </head>
 <body>
@@ -296,6 +374,12 @@
   <button class="ghost" onclick="stepZoom(0.1)">放大 +</button>
   <span>当前缩放：<strong id="zoomVal">100%</strong></span>
   <span class="hint">画布宽 2000px · 可拖动下方横轴滚动条查看屏幕外内容，或按住 Shift + 滚轮横向滚动</span>
+</div>
+<div class="tabs" id="tabs">
+  <span class="tabs-label">协同链路视图：</span>
+  <button class="tab active" data-view="overview">造节概览</button>
+  <button class="tab" data-view="solid">当前协调与配合</button>
+  <button class="tab" data-view="dashed">当前缺失的</button>
 </div>
 <div class="scroll-wrap" id="scrollWrap">
 <div class="scroll-inner" id="scrollInner">
@@ -310,7 +394,12 @@
       <div class="customer-title">客　户</div>
     </div>
   </div>
-  <div class="connector"><span class="connector-line"></span></div>
+  <div class="connector">
+    <svg width="24" height="40" viewBox="0 0 24 40">
+      <path d="M 12 38 L 12 12" fill="none" stroke="#1e3a5f" stroke-width="3" stroke-linecap="round"/>
+      <path d="M 12 2 L 20 15 L 4 15 z" fill="#1e3a5f"/>
+    </svg>
+  </div>
 
   <!-- ===== Three parallel blocks ===== -->
   <div class="three-blocks">
@@ -332,7 +421,7 @@
       <div class="side-label">小店侧（小二）</div>
       <div class="chips">
         <div class="chip chip-amber" id="srcSubsidy">商品补贴</div>
-        <div class="chip chip-amber" id="srcUI">活动 UI 标识</div>
+        <div class="chip chip-amber" id="srcUI">活动视觉标识</div>
       </div>
     </div>
 
@@ -343,7 +432,7 @@
       <div class="force-group force-group-product">
         <div class="force-group-label">📦 商品力</div>
         <div class="chips">
-          <div class="chip chip-blue">选品建议</div>
+          <div class="chip chip-blue" id="srcSelection">选品建议</div>
           <div class="chip chip-blue" id="dstSupport">商品扶持</div>
         </div>
       </div>
@@ -351,27 +440,19 @@
       <div class="force-group force-group-content">
         <div class="force-group-label">🎬 内容力</div>
         <div class="chips">
-          <div class="chip chip-green" id="dstUI">节点 UI 标识授权应用<br>（素材、落地页 / 直播间）</div>
+          <div class="chip chip-green" id="dstUI">节点视觉标识授权应用<br>（素材、落地页 / 直播间）</div>
           <div class="chip chip-green">素材建议</div>
-          <div class="chip chip-green">展播 / 线下活动</div>
-          <div class="chip chip-green">达人活动</div>
-        </div>
-      </div>
-
-      <div class="force-group force-group-brand">
-        <div class="force-group-label">✨ 品牌力</div>
-        <div class="chips">
-          <div class="chip chip-purple">节点互选</div>
-          <div class="chip chip-purple">节点聚合页</div>
+          <div class="chip chip-green" id="srcOffline">展播 / 线下活动</div>
+          <div class="chip chip-green" id="srcTalentAct">达人活动</div>
         </div>
       </div>
 
       <div class="force-group force-group-influence">
         <div class="force-group-label">📢 影响力</div>
         <div class="chips">
-          <div class="chip chip-red">公关传播</div>
-          <div class="chip chip-red">排名 / 榜单</div>
-          <div class="chip chip-red">达人传播视频</div>
+          <div class="chip chip-red" id="dstTalentVideo">达人传播视频</div>
+          <div class="chip chip-red" id="srcPR">公关传播</div>
+          <div class="chip chip-red" id="srcRank">排名 / 榜单</div>
         </div>
       </div>
 
@@ -379,6 +460,14 @@
         <div class="force-group-label">🌐 覆盖</div>
         <div class="chips">
           <div class="chip chip-cyan">联动渠道服务商引客<br>+ 提升客户效率</div>
+        </div>
+      </div>
+
+      <div class="force-group force-group-brand">
+        <div class="force-group-label">✨ 品牌力</div>
+        <div class="chips">
+          <div class="chip chip-purple" id="srcBrandInvest">节点品牌投入</div>
+          <div class="chip chip-purple" id="srcAggPage">节点聚合页</div>
         </div>
       </div>
     </div>
@@ -390,16 +479,52 @@
         <div class="chip chip-rose">达人激励政策</div>
       </div>
     </div>
+
+    <!-- 数据源色块（选品建议的上游数据来源） -->
+    <div class="ds-group" id="dsGroup">
+      <div class="chip chip-teal" id="dsPlatform">经营平台</div>
+      <div class="chip chip-teal" id="dsIndustry">行业运营</div>
+    </div>
+
+    <!-- 渠道市场部（展播/线下活动的配套方） -->
+    <div class="ds-group" id="chGroup">
+      <div class="chip chip-teal" id="chMarket">渠道市场部</div>
+    </div>
+
+    <!-- 达人组（达人活动 × 达人传播视频 的执行方） -->
+    <div class="ds-group" id="tlGroup">
+      <div class="chip chip-teal" id="tlAms">AMS 达人组</div>
+      <div class="chip chip-teal" id="tlIndustry">行业达人团队</div>
+      <div class="chip chip-teal" id="tlShop">小店侧达人组</div>
+    </div>
+
+    <!-- 达人组当前可做的事情 -->
+    <div class="note-card" id="tlNote">
+      <div class="note-title">目前能做的事情</div>
+      <div class="note-item"><span class="note-num">1</span><span><strong>商达撮合</strong>：品牌大场 / 好友日、新品测试、日常带货</span></div>
+      <div class="note-item"><span class="note-num">2</span><span><strong>线下培训与撮合会</strong></span></div>
+      <div class="note-item"><span class="note-num">3</span><span><strong>节点达人活动</strong>：清凉周 / 美好生活月</span></div>
+    </div>
+
+    <!-- 行业 & 市场部（公关传播 × 排名/榜单 的配合方） -->
+    <div class="ds-group" id="prGroup">
+      <div class="chip chip-teal" id="prDept">行业 &amp; 市场部</div>
+    </div>
+
+    <!-- 方案营销部（节点品牌投入 × 节点聚合页 的配合方） -->
+    <div class="ds-group" id="bdGroup">
+      <div class="chip chip-teal" id="bdDept">方案营销部</div>
+    </div>
   </div>
 
   <div class="flow-legend">
     <span>
       <svg width="56" height="16"><path d="M 2 2 L 2 10 L 46 10" fill="none" stroke="#0d9488" stroke-width="2.5"/><path d="M 46 6 L 54 10 L 46 14 z" fill="#0d9488"/></svg>
-      实线 · 资源直接承接
+      实线 · 链路畅通
     </span>
     <span>
       <svg width="56" height="16"><path d="M 2 2 L 2 10 L 46 10" fill="none" stroke="#9333ea" stroke-width="2.5" stroke-dasharray="6 4"/><path d="M 46 6 L 54 10 L 46 14 z" fill="#9333ea"/></svg>
-      虚线 · 标识授权 / 协同联动
+      虚线 · 当前缺失
     </span>
   </div>
 
@@ -410,13 +535,10 @@
         <div class="col-badge">📱</div>
         <div class="col-title">C 端感知 · 氛围感知</div>
       </div>
-      <div class="col-sub">商品页 · 广告素材 · 商家直播间 · 达人持续提及</div>
       <ul class="action-list">
-        <li><span class="action-num">1</span><span class="action-text"><strong>活动标识联动</strong>：让商家在素材、直播间、落地页中展示与提及</span></li>
-        <li><span class="action-num">2</span><span class="action-text"><strong>联动流量侧/中台</strong>：拉取小店活动标识在前端素材上二次体现</span></li>
-        <li><span class="action-num">3</span><span class="action-text"><strong>聚合页强化</strong>：利用流量侧聚合页强化节点氛围</span></li>
-        <li><span class="action-num">4</span><span class="action-text"><strong>达人活动策划</strong>：联动活动/节日标识让商家一起提升感知</span></li>
-        <li><span class="action-num">5</span><span class="action-text"><strong>搜索/品发联动</strong>（未来）：通过各入口联动活动页强化感知</span></li>
+        <li><span class="action-icon">🎨</span><span class="action-text"><strong>活动视觉联动</strong>：让商家 / 达人在前端素材、直播间 / 落地页、商品展示中展示并提及</span></li>
+        <li><span class="action-icon">🎬</span><span class="action-text"><strong>达人活动</strong>：达人拍摄活动宣传视频，且在直播间内宣传</span></li>
+        <li><span class="action-icon">📣</span><span class="action-text"><strong>节点营销</strong>：方案营销部节点营销传播资源与聚合页</span></li>
       </ul>
     </div>
     <div class="col col-b">
@@ -425,15 +547,35 @@
         <div class="col-title">B 端影响力 · 平台扶持</div>
       </div>
       <div class="col-sub">平台扶持手段/力度 · 平台自身宣传力度</div>
-      <ul class="action-list">
-        <li><span class="action-num">1</span><span class="action-text"><strong>节点选品建议</strong>：联动小店+流量侧提供选品方向</span></li>
-        <li><span class="action-num">2</span><span class="action-text"><strong>应季品扶持</strong>：对应季商品进行资源倾斜</span></li>
-        <li><span class="action-num">3</span><span class="action-text"><strong>多元达人活动</strong>：重点客户商品×达人结合带动GMV</span></li>
-        <li><span class="action-num">4</span><span class="action-text"><strong>话题营销引流</strong>：通过话题带来额外流量</span></li>
-        <li><span class="action-num">5</span><span class="action-text"><strong>线下活动/展播</strong>：联动渠道加入线下资源</span></li>
-        <li><span class="action-num">6</span><span class="action-text"><strong>服务商拓客</strong>：联动服务商拓展新客户</span></li>
-        <li><span class="action-num">7</span><span class="action-text"><strong>市场部宣传</strong>：联动市场部进行对外宣传</span></li>
-      </ul>
+
+      <div class="b-group">
+        <div class="b-group-label">🧭 节点服务</div>
+        <ul class="action-list">
+          <li><span class="b-dot"></span><span class="action-text"><strong>选品建议</strong>：联动小店 + 流量侧，给出节点应季选品方向</span></li>
+          <li><span class="b-dot"></span><span class="action-text"><strong>内容 / 素材建议</strong>：节点视觉标识与内容表达方向，落地页 / 直播间 / 短视频素材</span></li>
+          <li><span class="b-dot"></span><span class="action-text"><strong>达人活动撮合</strong>：重点客户商品 × 达人匹配，品牌大场 / 新品测试 / 日常带货</span></li>
+        </ul>
+      </div>
+
+      <div class="b-group">
+        <div class="b-group-label">🎁 资源与扶持</div>
+        <ul class="action-list">
+          <li><span class="b-dot"></span><span class="action-text"><strong>应季品腾飞 / 扶持</strong>：对节点应季商品进行流量与补贴资源倾斜</span></li>
+          <li><span class="b-dot"></span><span class="action-text"><strong>展播 / 线下活动席位</strong>：联动渠道开放展播与线下活动名额</span></li>
+          <li><span class="b-dot"></span><span class="action-text"><strong>整合营销资源支持</strong>：方案营销部节点营销资源与聚合页承接</span></li>
+          <li><span class="b-dot"></span><span class="action-text"><strong>达人活动支持</strong>：节点达人活动的流量与激励支持</span></li>
+        </ul>
+      </div>
+
+      <div class="b-group">
+        <div class="b-group-label">📣 公关与传播</div>
+        <ul class="action-list">
+          <li><span class="b-dot"></span><span class="action-text"><strong>节点宣讲会</strong>：面向客户 / 渠道的节点玩法与政策宣贯</span></li>
+          <li><span class="b-dot"></span><span class="action-text"><strong>公关传播</strong>：联动市场部对外发声，放大节点声量</span></li>
+          <li><span class="b-dot"></span><span class="action-text"><strong>排名榜单</strong>：节点期间行业 / 品牌榜单激励与曝光</span></li>
+          <li><span class="b-dot"></span><span class="action-text"><strong>年终总结</strong>：年度节点成果沉淀与对外复盘输出</span></li>
+        </ul>
+      </div>
     </div>
   </div>
 
@@ -488,6 +630,69 @@
     }
   }, { passive: false });
 
+  // ===== 视图（Tab）配置：overview = 造节概览（无连线）；solid = 当前协调与配合（实线）；dashed = 当前缺失（虚线） =====
+  var currentView = 'overview';
+  var VIEW_CHIPS = {
+    overview: null,
+    solid: ['srcSubsidy', 'dstSupport', 'srcSelection', 'dsPlatform', 'dsIndustry',
+            'srcOffline', 'chMarket',
+            'srcPR', 'srcRank', 'prDept',
+            'srcBrandInvest', 'srcAggPage', 'bdDept',
+            'srcTalentAct', 'dstTalentVideo', 'tlAms', 'tlIndustry', 'tlShop'],
+    dashed: ['srcUI', 'dstUI', 'srcAggPage']
+  };
+  var EXTRA_GROUPS = { dsGroup: 'solid', chGroup: 'solid', tlGroup: 'solid', tlNote: 'solid', prGroup: 'solid', bdGroup: 'solid' };
+  // 各视图下的纵向层级（相对 lane 的偏移）
+  var LAYOUT = {
+    overview: { pad: 30 },
+    solid: { talentLane: 45, prLane: 80, bdLane: 80, dsFork: 115, chTop: 140, prTop: 140, bdTop: 140, tlFork: 280, pad: 600 },
+    dashed: { pad: 130 }
+  };
+
+  function showView(v) {
+    currentView = v;
+    Array.prototype.slice.call(document.querySelectorAll('#tabs .tab'))
+      .forEach(function (b) { b.classList.toggle('active', b.getAttribute('data-view') === v); });
+
+    // 附加色块组：仅在对应视图显示
+    Object.keys(EXTRA_GROUPS).forEach(function (gid) {
+      var el = document.getElementById(gid);
+      if (!el) return;
+      var show = (EXTRA_GROUPS[gid] === v);
+      el.style.display = show ? (gid === 'tlNote' ? 'block' : 'flex') : 'none';
+    });
+
+    // 色块淡化：非当前链路涉及的色块淡出
+    var keep = VIEW_CHIPS[v] || null;
+    Array.prototype.slice.call(document.querySelectorAll('.three-blocks .chip'))
+      .forEach(function (c) {
+        c.classList.toggle('dim', !!keep && keep.indexOf(c.id) === -1);
+      });
+
+    // 底部留白
+    var tb = document.querySelector('.three-blocks');
+    if (tb) tb.style.paddingBottom = LAYOUT[v].pad + 'px';
+
+    // 图例：概览视图隐藏，其余仅显示当前视图对应的一项
+    var lg = document.querySelector('.flow-legend');
+    if (lg) {
+      lg.style.display = (v === 'overview') ? 'none' : 'flex';
+      var items = lg.querySelectorAll('span');
+      if (items.length >= 2) {
+        items[0].style.display = (v === 'solid') ? 'flex' : 'none';
+        items[1].style.display = (v === 'dashed') ? 'flex' : 'none';
+      }
+    }
+
+    inner.style.height = (inner.firstElementChild.offsetHeight * zoom) + 'px';
+    drawArrows();
+  }
+
+  document.getElementById('tabs').addEventListener('click', function (e) {
+    var b = e.target.closest('.tab');
+    if (b) showView(b.getAttribute('data-view'));
+  });
+
   // ===== 绘制配合关系箭头 =====
   function drawArrows() {
     var svg = document.getElementById('flowArrows');
@@ -496,8 +701,8 @@
     svg.setAttribute('width', host.offsetWidth);
     svg.setAttribute('height', host.offsetHeight);
 
-    // 清除旧路径，保留 defs
-    Array.prototype.slice.call(svg.querySelectorAll('path.flow-line'))
+    // 清除旧路径与文字，保留 defs
+    Array.prototype.slice.call(svg.querySelectorAll('.flow-line'))
       .forEach(function (p) { p.remove(); });
 
     function box(id) {
@@ -506,18 +711,20 @@
       var b = el.getBoundingClientRect();
       return {
         b: (b.bottom - hostBox.top) / zoom,
+        t: (b.top - hostBox.top) / zoom,
         cx: (b.left + b.width / 2 - hostBox.left) / zoom
       };
     }
 
     // 直角折线：从源色块底边向下 → 沿下方通道横向 → 向上进入目标色块底边
-    function link(fromId, toId, dashed, laneY, note) {
+    // endDx：终点在目标色块底边上的横向微调，便于多条线共用同一 lane 而不重叠
+    function link(fromId, toId, dashed, laneY, note, endDx) {
       var a = box(fromId), b = box(toId);
       if (!a || !b) return;
 
       var r = 8;
       var x1 = a.cx, y1 = a.b + 3;
-      var x2 = b.cx, y2 = b.b + 11;
+      var x2 = b.cx + (endDx || 0), y2 = b.b + 11;
       var dir = x2 > x1 ? 1 : -1;
 
       var d = 'M ' + x1 + ' ' + y1 +
@@ -546,6 +753,9 @@
         t.setAttribute('text-anchor', 'middle');
         t.setAttribute('font-size', '13');
         t.setAttribute('fill', dashed ? '#9333ea' : '#0d9488');
+        t.setAttribute('stroke', '#f4f6fb');
+        t.setAttribute('stroke-width', '4');
+        t.setAttribute('paint-order', 'stroke');
         t.textContent = note;
         svg.appendChild(t);
       }
@@ -554,12 +764,410 @@
     var ams = box('amsBox');
     var lane = ams ? ams.b + 30 : host.offsetHeight - 12;
 
-    link('srcSubsidy', 'dstSupport', false, lane);       // 实线：商品补贴 → 商品扶持
-    link('srcUI', 'dstUI', true, lane + 30, '缺乏统一完整的活动 UI 适配全流程');  // 虚线：活动UI标识 → 节点UI
+    if (currentView === 'overview') {
+      return;   // 造节概览：不绘制任何连线
+    } else if (currentView === 'solid') {
+      link('srcSubsidy', 'dstSupport', false, lane);       // 实线：商品补贴 → 商品扶持
+      drawTalent(lane);
+      drawFork(lane);
+      drawChannelEntry(lane);
+      drawPR(lane);
+      drawBrand(lane);
+    } else {
+      // 两条指向「节点视觉标识」的虚线拉齐到同一高度（终点左右微错开，避免竖直段重叠）
+      link('srcUI', 'dstUI', true, lane + 45, '缺乏统一完整的活动视觉适配全流程', -26);
+      link('srcAggPage', 'dstUI', true, lane + 45, '需统一活动主题与视觉', 26);
+    }
+  }
+
+  // ===== 达人活动 ↔ 达人传播视频：实线连接线 + 下拉分叉到 3 个达人组 =====
+  function drawTalent(lane) {
+    var svg = document.getElementById('flowArrows');
+    var host = svg.parentElement;
+    var hostBox = host.getBoundingClientRect();
+    var grp = document.getElementById('tlGroup');
+    var a = document.getElementById('srcTalentAct');
+    var b = document.getElementById('dstTalentVideo');
+    if (!grp || !a || !b) return;
+
+    function rect(el) {
+      var r = el.getBoundingClientRect();
+      return {
+        t: (r.top - hostBox.top) / zoom,
+        b: (r.bottom - hostBox.top) / zoom,
+        cx: (r.left + r.width / 2 - hostBox.left) / zoom
+      };
+    }
+
+    var COLOR = '#0d9488';
+    function addPath(d) {
+      var p = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+      p.setAttribute('class', 'flow-line');
+      p.setAttribute('d', d);
+      p.setAttribute('fill', 'none');
+      p.setAttribute('stroke', COLOR);
+      p.setAttribute('stroke-width', '2.5');
+      p.setAttribute('stroke-linecap', 'round');
+      svg.appendChild(p);
+      return p;
+    }
+    function addText(x, y, str) {
+      var t = document.createElementNS('http://www.w3.org/2000/svg', 'text');
+      t.setAttribute('class', 'flow-line');
+      t.setAttribute('x', x);
+      t.setAttribute('y', y);
+      t.setAttribute('text-anchor', 'middle');
+      t.setAttribute('font-size', '13');
+      t.setAttribute('fill', COLOR);
+      t.setAttribute('stroke', '#f4f6fb');
+      t.setAttribute('stroke-width', '4');
+      t.setAttribute('paint-order', 'stroke');
+      t.textContent = str;
+      svg.appendChild(t);
+      return t;
+    }
+
+    var s = rect(a), e = rect(b);
+    var laneY = lane + LAYOUT.solid.talentLane;
+    var r = 8;
+    var dir = e.cx > s.cx ? 1 : -1;
+
+    // 实线连接线（两端无箭头）
+    addPath('M ' + s.cx + ' ' + (s.b + 3) +
+            ' L ' + s.cx + ' ' + (laneY - r) +
+            ' Q ' + s.cx + ' ' + laneY + ', ' + (s.cx + r * dir) + ' ' + laneY +
+            ' L ' + (e.cx - r * dir) + ' ' + laneY +
+            ' Q ' + e.cx + ' ' + laneY + ', ' + e.cx + ' ' + (laneY - r) +
+            ' L ' + e.cx + ' ' + (e.b + 3));
+
+    var midX = (s.cx + e.cx) / 2;
+
+    // 下拉主干 + 分叉到 3 个达人组（下拉点取连接线中点，居中引出）
+    var forkY = lane + LAYOUT.solid.tlFork;
+    var groupTop = forkY + 25;
+    var dropX = midX;
+    grp.style.left = dropX + 'px';
+    grp.style.top = groupTop + 'px';
+
+    addPath('M ' + dropX + ' ' + laneY + ' L ' + dropX + ' ' + forkY);
+
+    ['tlAms', 'tlIndustry', 'tlShop'].forEach(function (id) {
+      var t = rect(document.getElementById(id));
+      var d2 = t.cx > dropX ? 1 : (t.cx < dropX ? -1 : 0);
+      var path;
+      if (d2 === 0) {
+        path = 'M ' + dropX + ' ' + forkY + ' L ' + t.cx + ' ' + (t.t - 4);
+      } else {
+        path = 'M ' + dropX + ' ' + forkY +
+               ' L ' + (t.cx - r * d2) + ' ' + forkY +
+               ' Q ' + t.cx + ' ' + forkY + ', ' + t.cx + ' ' + (forkY + r) +
+               ' L ' + t.cx + ' ' + (t.t - 4);
+      }
+      addPath(path).setAttribute('marker-end', 'url(#arwSolid)');
+    });
+
+    // ===== 三个达人组 → 汇总横线 → 统一箭头 → 说明卡片 =====
+    var note = document.getElementById('tlNote');
+    if (!note) return;
+
+    var ra = rect(document.getElementById('tlAms'));
+    var ri = rect(document.getElementById('tlIndustry'));
+    var rs = rect(document.getElementById('tlShop'));
+    var chipsBottom = Math.max(ra.b, ri.b, rs.b);
+    var collectY = chipsBottom + 26;
+
+    // 每个色块底部向下的短竖线
+    [ra, ri, rs].forEach(function (t) {
+      addPath('M ' + t.cx + ' ' + (t.b + 3) + ' L ' + t.cx + ' ' + collectY);
+    });
+    // 汇总横线
+    addPath('M ' + ra.cx + ' ' + collectY + ' L ' + rs.cx + ' ' + collectY);
+
+    // 统一箭头指向说明卡片（箭头居中于汇总横线）
+    var centerX = (ra.cx + rs.cx) / 2;
+    var noteTop = collectY + 40;
+    note.style.left = centerX + 'px';
+    note.style.top = noteTop + 'px';
+    addPath('M ' + centerX + ' ' + collectY + ' L ' + centerX + ' ' + (noteTop - 4))
+      .setAttribute('marker-end', 'url(#arwSolid)');
+  }
+
+  // ===== 节点品牌投入 ↔ 节点聚合页：实线连接线 + 下拉到 方案营销部 =====
+  function drawBrand(lane) {
+    var svg = document.getElementById('flowArrows');
+    var host = svg.parentElement;
+    var hostBox = host.getBoundingClientRect();
+    var grp = document.getElementById('bdGroup');
+    var a = document.getElementById('srcBrandInvest');
+    var b = document.getElementById('srcAggPage');
+    if (!grp || !a || !b) return;
+
+    function rect(el) {
+      var r = el.getBoundingClientRect();
+      return {
+        t: (r.top - hostBox.top) / zoom,
+        b: (r.bottom - hostBox.top) / zoom,
+        cx: (r.left + r.width / 2 - hostBox.left) / zoom
+      };
+    }
+
+    var COLOR = '#0d9488';
+    function addPath(d) {
+      var p = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+      p.setAttribute('class', 'flow-line');
+      p.setAttribute('d', d);
+      p.setAttribute('fill', 'none');
+      p.setAttribute('stroke', COLOR);
+      p.setAttribute('stroke-width', '2.5');
+      p.setAttribute('stroke-linecap', 'round');
+      svg.appendChild(p);
+      return p;
+    }
+
+    var s = rect(a), e = rect(b);
+    var laneY = lane + LAYOUT.solid.bdLane;
+    var r = 8;
+    var dir = e.cx > s.cx ? 1 : -1;
+
+    // 实线连接线（两端无箭头）
+    addPath('M ' + s.cx + ' ' + (s.b + 3) +
+            ' L ' + s.cx + ' ' + (laneY - r) +
+            ' Q ' + s.cx + ' ' + laneY + ', ' + (s.cx + r * dir) + ' ' + laneY +
+            ' L ' + (e.cx - r * dir) + ' ' + laneY +
+            ' Q ' + e.cx + ' ' + laneY + ', ' + e.cx + ' ' + (laneY - r) +
+            ' L ' + e.cx + ' ' + (e.b + 3));
+
+    // 下拉箭头到「方案营销部」（居中）
+    var dropX = (s.cx + e.cx) / 2;
+    var groupTop = lane + LAYOUT.solid.bdTop;
+    grp.style.left = dropX + 'px';
+    grp.style.top = groupTop + 'px';
+
+    var t = rect(document.getElementById('bdDept'));
+    addPath('M ' + dropX + ' ' + laneY + ' L ' + dropX + ' ' + (t.t - 4))
+      .setAttribute('marker-end', 'url(#arwSolid)');
+
+    // 说明文字（两行）
+    ['传统品牌的节点品宣预算，送额外曝光',
+     '新锐品牌种草预算在节点花，搏额外流量'].forEach(function (str, i) {
+      var txt = document.createElementNS('http://www.w3.org/2000/svg', 'text');
+      txt.setAttribute('class', 'flow-line');
+      txt.setAttribute('x', dropX);
+      txt.setAttribute('y', t.b + 24 + i * 20);
+      txt.setAttribute('text-anchor', 'middle');
+      txt.setAttribute('font-size', '13');
+      txt.setAttribute('fill', COLOR);
+      txt.setAttribute('stroke', '#f4f6fb');
+      txt.setAttribute('stroke-width', '4');
+      txt.setAttribute('paint-order', 'stroke');
+      txt.textContent = str;
+      svg.appendChild(txt);
+    });
+  }
+
+  // ===== 公关传播 ↔ 排名/榜单：实线连接线 + 下拉到 行业&市场部 =====
+  function drawPR(lane) {
+    var svg = document.getElementById('flowArrows');
+    var host = svg.parentElement;
+    var hostBox = host.getBoundingClientRect();
+    var grp = document.getElementById('prGroup');
+    var a = document.getElementById('srcPR');
+    var b = document.getElementById('srcRank');
+    if (!grp || !a || !b) return;
+
+    function rect(el) {
+      var r = el.getBoundingClientRect();
+      return {
+        t: (r.top - hostBox.top) / zoom,
+        b: (r.bottom - hostBox.top) / zoom,
+        cx: (r.left + r.width / 2 - hostBox.left) / zoom
+      };
+    }
+
+    var COLOR = '#0d9488';
+    function addPath(d) {
+      var p = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+      p.setAttribute('class', 'flow-line');
+      p.setAttribute('d', d);
+      p.setAttribute('fill', 'none');
+      p.setAttribute('stroke', COLOR);
+      p.setAttribute('stroke-width', '2.5');
+      p.setAttribute('stroke-linecap', 'round');
+      svg.appendChild(p);
+      return p;
+    }
+
+    var s = rect(a), e = rect(b);
+    var laneY = lane + LAYOUT.solid.prLane;
+    var r = 8;
+    var dir = e.cx > s.cx ? 1 : -1;
+
+    // 实线连接线（两端无箭头）
+    addPath('M ' + s.cx + ' ' + (s.b + 3) +
+            ' L ' + s.cx + ' ' + (laneY - r) +
+            ' Q ' + s.cx + ' ' + laneY + ', ' + (s.cx + r * dir) + ' ' + laneY +
+            ' L ' + (e.cx - r * dir) + ' ' + laneY +
+            ' Q ' + e.cx + ' ' + laneY + ', ' + e.cx + ' ' + (laneY - r) +
+            ' L ' + e.cx + ' ' + (e.b + 3));
+
+    // 下拉箭头到「行业 & 市场部」
+    var dropX = (s.cx + e.cx) / 2;
+    var groupTop = lane + LAYOUT.solid.prTop;
+    grp.style.left = dropX + 'px';
+    grp.style.top = groupTop + 'px';
+
+    var t = rect(document.getElementById('prDept'));
+    addPath('M ' + dropX + ' ' + laneY + ' L ' + dropX + ' ' + (t.t - 4))
+      .setAttribute('marker-end', 'url(#arwSolid)');
+
+    // 说明文字
+    var txt = document.createElementNS('http://www.w3.org/2000/svg', 'text');
+    txt.setAttribute('class', 'flow-line');
+    txt.setAttribute('x', dropX);
+    txt.setAttribute('y', t.b + 24);
+    txt.setAttribute('text-anchor', 'middle');
+    txt.setAttribute('font-size', '13');
+    txt.setAttribute('fill', COLOR);
+    txt.setAttribute('stroke', '#f4f6fb');
+    txt.setAttribute('stroke-width', '4');
+    txt.setAttribute('paint-order', 'stroke');
+    txt.textContent = '对突出的客户、达人、代理进行表彰并传播';
+    svg.appendChild(txt);
+  }
+
+  // ===== 选品建议 → 向下分叉到 经营平台 / 行业运营 =====
+  function drawFork(lane) {
+    var svg = document.getElementById('flowArrows');
+    var host = svg.parentElement;
+    var hostBox = host.getBoundingClientRect();
+    var grp = document.getElementById('dsGroup');
+    var src = document.getElementById('srcSelection');
+    if (!grp || !src) return;
+
+    function rect(el) {
+      var b = el.getBoundingClientRect();
+      return {
+        t: (b.top - hostBox.top) / zoom,
+        b: (b.bottom - hostBox.top) / zoom,
+        cx: (b.left + b.width / 2 - hostBox.left) / zoom
+      };
+    }
+
+    var s = rect(src);
+    var forkY = lane + LAYOUT.solid.dsFork;
+    var groupTop = forkY + 25;
+
+    // 定位色块组：水平居中于「选品建议」
+    grp.style.left = s.cx + 'px';
+    grp.style.top = groupTop + 'px';
+
+    var a = rect(document.getElementById('dsPlatform'));
+    var b2 = rect(document.getElementById('dsIndustry'));
+
+    var COLOR = '#0d9488';
+    function addPath(d) {
+      var p = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+      p.setAttribute('class', 'flow-line');
+      p.setAttribute('d', d);
+      p.setAttribute('fill', 'none');
+      p.setAttribute('stroke', COLOR);
+      p.setAttribute('stroke-width', '2.5');
+      p.setAttribute('stroke-linecap', 'round');
+      return p;
+    }
+
+    // 主干：从「选品建议」底边一路向下（拉长）
+    svg.appendChild(addPath('M ' + s.cx + ' ' + (s.b + 3) + ' L ' + s.cx + ' ' + forkY));
+
+    // 两条分支：横向展开后向下箭头进入色块
+    var r = 8;
+    [a, b2].forEach(function (t) {
+      var dir = t.cx > s.cx ? 1 : -1;
+      var d = 'M ' + s.cx + ' ' + forkY +
+              ' L ' + (t.cx - r * dir) + ' ' + forkY +
+              ' Q ' + t.cx + ' ' + forkY + ', ' + t.cx + ' ' + (forkY + r) +
+              ' L ' + t.cx + ' ' + (t.t - 4);
+      var p = addPath(d);
+      p.setAttribute('marker-end', 'url(#arwSolid)');
+      svg.appendChild(p);
+    });
+
+    // 说明文字
+    var txt = document.createElementNS('http://www.w3.org/2000/svg', 'text');
+    txt.setAttribute('class', 'flow-line');
+    txt.setAttribute('x', s.cx);
+    txt.setAttribute('y', a.b + 24);
+    txt.setAttribute('text-anchor', 'middle');
+    txt.setAttribute('font-size', '13');
+    txt.setAttribute('fill', COLOR);
+    txt.setAttribute('stroke', '#f4f6fb');
+    txt.setAttribute('stroke-width', '4');
+    txt.setAttribute('paint-order', 'stroke');
+    txt.textContent = '综合经营平台与行业运营商品数据源，形成选品建议';
+    svg.appendChild(txt);
+  }
+
+  // ===== 展播 / 线下活动 → 渠道市场部（独立入口，便于按视图单独绘制） =====
+  function drawChannelEntry(lane) {
+    var svg = document.getElementById('flowArrows');
+    var host = svg.parentElement;
+    var hostBox = host.getBoundingClientRect();
+    function rect(el) {
+      var b = el.getBoundingClientRect();
+      return {
+        t: (b.top - hostBox.top) / zoom,
+        b: (b.bottom - hostBox.top) / zoom,
+        cx: (b.left + b.width / 2 - hostBox.left) / zoom
+      };
+    }
+    var COLOR = '#0d9488';
+    function addPath(d) {
+      var p = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+      p.setAttribute('class', 'flow-line');
+      p.setAttribute('d', d);
+      p.setAttribute('fill', 'none');
+      p.setAttribute('stroke', COLOR);
+      p.setAttribute('stroke-width', '2.5');
+      p.setAttribute('stroke-linecap', 'round');
+      return p;
+    }
+    drawChannel(lane, rect, addPath, COLOR, svg);
+  }
+
+  // ===== 展播 / 线下活动 → 渠道市场部 =====
+  function drawChannel(lane, rect, addPath, COLOR, svg) {
+    var grp = document.getElementById('chGroup');
+    var src = document.getElementById('srcOffline');
+    if (!grp || !src) return;
+
+    var s = rect(src);
+    var groupTop = lane + LAYOUT.solid.chTop;
+
+    grp.style.left = s.cx + 'px';
+    grp.style.top = groupTop + 'px';
+
+    var t = rect(document.getElementById('chMarket'));
+
+    var p = addPath('M ' + s.cx + ' ' + (s.b + 3) + ' L ' + s.cx + ' ' + (t.t - 4));
+    p.setAttribute('marker-end', 'url(#arwSolid)');
+    svg.appendChild(p);
+
+    var txt = document.createElementNS('http://www.w3.org/2000/svg', 'text');
+    txt.setAttribute('class', 'flow-line');
+    txt.setAttribute('x', s.cx);
+    txt.setAttribute('y', t.b + 24);
+    txt.setAttribute('text-anchor', 'middle');
+    txt.setAttribute('font-size', '13');
+    txt.setAttribute('fill', COLOR);
+    txt.setAttribute('stroke', '#f4f6fb');
+    txt.setAttribute('stroke-width', '4');
+    txt.setAttribute('paint-order', 'stroke');
+    txt.textContent = '配套相应展会/线下活动，提升客户重点场次效率';
+    svg.appendChild(txt);
   }
 
   applyZoom();
-  drawArrows();
+  showView('overview');
   window.addEventListener('resize', function () {
     inner.style.height = (inner.firstElementChild.offsetHeight * zoom) + 'px';
     drawArrows();
