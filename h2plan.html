@@ -42,7 +42,7 @@
     box-shadow: 0 4px 14px rgba(59,130,246,0.25);
   }
 
-  /* 主公式横幅：客户收入 = 概率 × eCPM（竞争力） */
+  /* 主公式横幅：客户收入 = 概率 × （商品力 × 内容力 × 经营力 × 品牌力） */
   .master-formula {
     grid-column: 1 / 6;
     margin-top: 20px;
@@ -113,6 +113,26 @@
     color: #1e40af;
     border: 1px solid #bfdbfe;
   }
+
+  /* 四力组合（括号包裹） */
+  .mf-group {
+    display: flex;
+    align-items: stretch;
+    gap: 8px;
+  }
+  .mf-paren {
+    align-self: center;
+    font-size: 44px;
+    font-weight: 200;
+    color: #94a3b8;
+    line-height: 1;
+  }
+  .mf-group .mf-times { font-size: 20px; }
+  .mf-group .mf-term { padding: 10px 16px; }
+  .mf-goods   { background: #dbeafe; color: #1e40af; border: 1px solid #bfdbfe; }
+  .mf-content { background: #d1fae5; color: #065f46; border: 1px solid #a7f3d0; }
+  .mf-ops     { background: #cffafe; color: #155e75; border: 1px solid #a5f3fc; }
+  .mf-brand   { background: #ede9fe; color: #5b21b6; border: 1px solid #ddd6fe; }
 
   /* 公式主体 */
   .formula {
@@ -1087,7 +1107,7 @@
       </div>
     </div>
 
-    <!-- 主公式横幅：客户收入 = 概率 × eCPM（竞争力） -->
+    <!-- 主公式横幅：客户收入 = 概率 × （商品力 × 内容力 × 经营力 × 品牌力） -->
     <div class="master-formula">
       <span class="mf-label">客户收入</span>
       <span class="mf-eq">=</span>
@@ -1096,10 +1116,29 @@
         <span class="mf-term-sub">勤奋度博取</span>
       </a>
       <span class="mf-times">×</span>
-      <a href="#sec-ecpm" class="mf-term mf-ecpm">
-        <span class="mf-term-name">eCPM <em>竞争力</em></span>
-        <span class="mf-term-sub">点击率 CTR × 转化率 CVR × 出价 BID</span>
-      </a>
+      <div class="mf-group">
+        <span class="mf-paren">(</span>
+        <a href="#sec-ecpm" class="mf-term mf-goods">
+          <span class="mf-term-name">商品力</span>
+          <span class="mf-term-sub">选品 · 货盘 · 扶持</span>
+        </a>
+        <span class="mf-times">×</span>
+        <a href="#sec-ecpm" class="mf-term mf-content">
+          <span class="mf-term-name">内容力</span>
+          <span class="mf-term-sub">素材 · 达人 · AIGC</span>
+        </a>
+        <span class="mf-times">×</span>
+        <a href="#sec-ecpm" class="mf-term mf-ops">
+          <span class="mf-term-name">经营力</span>
+          <span class="mf-term-sub">全域 · 私域 · 工具</span>
+        </a>
+        <span class="mf-times">×</span>
+        <a href="#sec-ecpm" class="mf-term mf-brand">
+          <span class="mf-term-name">品牌力</span>
+          <span class="mf-term-sub">种草 · 心智 · 节点</span>
+        </a>
+        <span class="mf-paren">)</span>
+      </div>
     </div>
 
     <!-- 食品饮料客户勤奋度检查 横跨色块（覆盖 CTR/CVR/BID 下方） -->
