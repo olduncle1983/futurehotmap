@@ -436,7 +436,7 @@
 
   /* 食品饮料客户勤奋度检查 横跨色块 */
   .diligence-bar {
-    grid-column: 1 / 4;
+    grid-column: 1 / 2;
     margin-top: 16px;
     padding: 14px 22px;
     border-radius: 12px;
@@ -457,7 +457,7 @@
 
   /* 检查下方两个色块（竖向排列） */
   .diligence-actions {
-    grid-column: 1 / 4;
+    grid-column: 1 / 2;
     margin-top: 12px;
     display: grid;
     grid-template-columns: 1fr;
@@ -506,10 +506,8 @@
     position: relative;
   }
   .pin-chip .pin-more {
-    position: absolute;
-    right: 0;
-    top: 50%;
-    transform: translateY(-60%);
+    display: block;
+    margin-top: 6px;
     font-size: 12px;
     font-weight: 600;
     color: #c2410c;
