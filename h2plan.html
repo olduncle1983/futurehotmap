@@ -321,6 +321,14 @@
     margin-bottom: 6px;
     flex-wrap: wrap;
   }
+  /* 徽章与标题同一行 */
+  .event.event-inline {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: nowrap;
+  }
+  .event.event-inline .event-title { margin: 0; white-space: nowrap; }
   .event-title {
     font-size: 14px;
     font-weight: 700;
@@ -836,10 +844,8 @@
           </div>
           <div class="force-body">
 
-            <div class="event h2-highlight" data-h2-num="2">
-              <div class="event-header">
-                <span class="badge badge-h2">H2 重点</span>
-              </div>
+            <div class="event h2-highlight event-inline" data-h2-num="2">
+      <span class="badge badge-h2">H2 重点</span>
       <div class="event-title">点进去 × 留下来 = <span style="color:#D97706">强化信任力</span></div>
    </div>
 
