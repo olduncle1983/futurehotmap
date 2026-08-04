@@ -142,7 +142,7 @@
   /* 公式主体 */
   .formula {
     display: grid;
-    grid-template-columns: 1fr auto 1fr auto 1fr auto 0.7fr;
+    grid-template-columns: 1fr 1fr auto 0.7fr;
     gap: 20px;
     align-items: stretch;
     position: relative;
@@ -947,91 +947,7 @@
       </defs>
     </svg>
 
-    <!-- CTR 列 -->
-    <div class="col">
-      <div class="roles">
-        <!-- 透明占位：与 CVR 列「商品力·增长动作 + 喂量箭头」等高，使两列「行业动作」顶部对齐 -->
-        <div class="role-card sales align-spacer" aria-hidden="true">
-          <div class="role-head"><span>占位</span></div>
-          <div class="role-body">
-            <div class="lane">
-              <div class="lane-name">新客</div>
-              <div class="lane-items">
-                <div>以全域通 / ADQ 引入闭环新客</div>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <div class="feed-arrow align-spacer" aria-hidden="true">
-          <div class="line"></div>
-          <div class="tip"></div>
-        </div>
-
-        <div class="role-card sales clickable" id="ctr-sales-card">
-          <div class="role-head">
-            <span>内容力 · 行业动作</span>
-            <span class="role-hint">查看进展 →</span>
-          </div>
-          <div class="role-body">
-            <div class="lane">
-              <div class="lane-name">低客单赛道</div>
-              <div class="lane-items">
-                <div>KOC 加热 / 离线硬广收入</div>
-                <div>MCN 机构素材采买（预包装 + 膳食）</div>
-                <div>提升客户展播 / 大场次数</div>
-              </div>
-            </div>
-            <div class="lane">
-              <div class="lane-name">产业带赛道</div>
-              <div class="lane-items">
-                <div>达人 × 场次 × 品牌 矩阵扩充</div>
-                <div>（生鲜 / 茶叶 / 传统滋补）</div>
-              </div>
-            </div>
-            <div class="lane">
-              <div class="lane-name">高客单赛道</div>
-              <div class="lane-items">
-                <div>达人种草 / 加热 / 切片 一体化</div>
-              </div>
-            </div>
-            <div class="lane">
-              <div class="lane-name">保健滋补赛道</div>
-              <div class="lane-items">
-                <div>建立食品饮料知识卡，助力素材放宽描述</div>
-              </div>
-              <div class="lane-note">
-                <div class="lane-note-bg"><b>背景：</b>当前滋补开户没有做一品一户限制，审核侧没有商品库机制可精准识别 SKU 和成分，进而判断素材可支持演绎范围，审核效率低。</div>
-                <div class="lane-note-act"><b>行业侧诉求：</b>推进滋补开户一品一户制，完善投放商品结构化识别建设；同时建立对应医典知识卡，明确"品 - 成分 - 可支持表述范围"的审核规范。</div>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <div class="role-card ops">
-          <div class="role-head"><span>内容力 · 运营专项</span></div>
-          <div class="role-body">
-            <div class="lane">
-              <div class="lane-name">低客单赛道</div>
-              <div class="lane-items">
-                <div>推动微广出扶持金，测试 KOC 素材离线投放</div>
-                <div>协助微广推动小店开发用于广告的分佣链接</div>
-              </div>
-            </div>
-            <div class="lane">
-              <div class="lane-name">通用需求</div>
-              <div class="lane-items">
-                <div>优质供给外显表达（明星同款 / IP 联名 / 原产地标识 / 中华老字号）</div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <div class="multiply">×</div>
-
-    <!-- CVR 列 -->
+    <!-- 商品力 列 -->
     <div class="col">
       <div class="roles">
         <div class="role-card sales">
@@ -1049,57 +965,6 @@
         <div class="feed-arrow">
           <div class="line"></div>
           <div class="tip"></div>
-        </div>
-
-        <div class="role-card sales clickable" id="cvr-sales-card">
-          <div class="role-head">
-            <span>商品力 · 行业动作</span>
-            <span class="role-hint">查看进展 →</span>
-          </div>
-          <div class="role-body">
-            <div class="lane">
-              <div class="lane-name">预包装赛道</div>
-              <div class="lane-items">
-                <div>明星代言 / IP 联名 / 中华老字号商品 引入与资质展现</div>
-                <div>普通商品本地化适配</div>
-                <div>品牌矩阵直播间裂变</div>
-              </div>
-            </div>
-            <div class="lane">
-              <div class="lane-name">产业带赛道</div>
-              <div class="lane-items">
-                <div>原产地标识商品 引入与展现</div>
-                <div>时令生鲜图谱商品</div>
-              </div>
-            </div>
-            <div class="lane">
-              <div class="lane-name">高价茶 + 酒水赛道</div>
-              <div class="lane-items">
-                <div>名山 / 名庄 / 名品 及期锚定品引入</div>
-              </div>
-            </div>
-            <div class="lane">
-              <div class="lane-name">保健滋补赛道</div>
-              <div class="lane-items">
-                <div>基于人群 × 痛点 引入商品</div>
-                <div>品牌矩阵直播间裂变</div>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <div class="role-card ops">
-          <div class="role-head"><span>商品力 · 运营专项</span></div>
-          <div class="role-body">
-            <div class="lane">
-              <div class="lane-name">通用需求</div>
-              <div class="lane-items">
-                <div>推动商推对应季品 / 原产地 / 老字号 / 明星品 / IP 品等优质商品进行扶持</div>
-                <div>通过落地页 / 直播间 / 达人溯源提及产业带 / 老字号，测试 CVR 的变化</div>
-                <div>推动微信小店把特殊商品标识做得更明显</div>
-              </div>
-            </div>
-          </div>
         </div>
 
         <div class="role-card stage">
@@ -1127,29 +992,9 @@
       </div>
     </div>
 
-    <div class="multiply">×</div>
-
-    <!-- BID 列 -->
+    <!-- 经营力 列 -->
     <div class="col bid-col">
       <div class="roles">
-        <!-- 透明占位：与 CTR/CVR 列「增长动作 + 喂量箭头」等高，使经营力卡顶部与「行业动作」对齐 -->
-        <div class="role-card sales align-spacer" aria-hidden="true">
-          <div class="role-head"><span>占位</span></div>
-          <div class="role-body">
-            <div class="lane">
-              <div class="lane-name">新客</div>
-              <div class="lane-items">
-                <div>以全域通 / ADQ 引入闭环新客</div>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <div class="feed-arrow align-spacer" aria-hidden="true">
-          <div class="line"></div>
-          <div class="tip"></div>
-        </div>
-
         <div class="role-card sales">
           <div class="role-head"><span>经营力 · 公私域联动经营</span></div>
           <div class="role-body">
@@ -1249,111 +1094,6 @@
   </div>
 
   <div class="info">💡 点击任一色块跳转到对应详情页（链接待你提供）</div>
-</div>
-
-<!-- CTR · 行业动作 进展浮层 -->
-<div class="modal-mask" id="ctr-sales-modal">
-  <div class="modal">
-    <div class="modal-header">
-      <div class="modal-title">内容力 · 行业动作 · 当前进展</div>
-      <button class="modal-close" data-close="ctr-sales-modal">×</button>
-    </div>
-    <div class="modal-body">
-      <div class="progress-lane">
-        <div class="progress-lane-name">低客单赛道</div>
-        <div class="progress-item">
-          <div>
-            <div>KOC 加热 / 离线硬广收入</div>
-            <div class="progress-metric">QTD 日耗 <b>8.46 万</b> · 商消整体 <b>17.22 万</b>　|　客户数 <b>979</b> · 商消整体 <b>1265</b></div>
-          </div>
-          <div class="status doing">推进中</div>
-        </div>
-        <div class="progress-item">
-          <div>MCN 机构素材采买（预包装 + 膳食）</div>
-          <div class="status doing">推进中</div>
-        </div>
-      </div>
-      <div class="progress-lane">
-        <div class="progress-lane-name">产业带赛道</div>
-        <div class="progress-item">
-          <div>
-            <div>达人 × 场次 × 品牌 矩阵扩充</div>
-            <div class="progress-metric">QTD <b>11</b> 个达人 × <b>14</b> 个品牌，共 <b>30</b> 场次</div>
-          </div>
-          <div class="status doing">推进中</div>
-        </div>
-      </div>
-      <div class="progress-lane">
-        <div class="progress-lane-name">高价赛道</div>
-        <div class="progress-item">
-          <div>
-            <div>达人种草 / 加热 / 切片 一体化</div>
-            <div class="progress-metric">QTD <b>5</b> 个达人 × <b>15</b> 个品牌</div>
-          </div>
-          <div class="status todo">待启动</div>
-        </div>
-      </div>
-    </div>
-  </div>
-</div>
-
-<!-- CVR · 行业动作 进展浮层 -->
-<div class="modal-mask" id="cvr-sales-modal">
-  <div class="modal">
-    <div class="modal-header">
-      <div class="modal-title">行业动作（CVR） · 当前进展</div>
-      <button class="modal-close" data-close="cvr-sales-modal">×</button>
-    </div>
-    <div class="modal-body">
-      <div class="progress-lane">
-        <div class="progress-lane-name">预包装赛道</div>
-        <div class="progress-item">
-          <div>
-            <div>明星代言 / IP 联名 / 中华老字号商品 引入与资质展现</div>
-            <div class="progress-metric">推进 <b>16</b> 个品牌 IP 联名合作，总金额 <b>5000 万</b></div>
-          </div>
-          <div class="status doing">推进中</div>
-        </div>
-        <div class="progress-item">
-          <div>普通商品本地化适配</div>
-          <div class="status todo">待启动</div>
-        </div>
-        <div class="progress-item">
-          <div>品牌矩阵直播间裂变</div>
-          <div class="status todo">待启动</div>
-        </div>
-      </div>
-      <div class="progress-lane">
-        <div class="progress-lane-name">产业带赛道</div>
-        <div class="progress-item">
-          <div>原产地标识商品 引入与展现</div>
-          <div class="status doing">推进中</div>
-        </div>
-        <div class="progress-item">
-          <div>时令生鲜图谱商品</div>
-          <div class="status todo">待启动</div>
-        </div>
-      </div>
-      <div class="progress-lane">
-        <div class="progress-lane-name">高价茶 + 酒水赛道</div>
-        <div class="progress-item">
-          <div>名山 / 名庄 / 名品 及期锚定品引入</div>
-          <div class="status doing">推进中</div>
-        </div>
-      </div>
-      <div class="progress-lane">
-        <div class="progress-lane-name">保健滋补赛道</div>
-        <div class="progress-item">
-          <div>基于人群 × 痛点 引入商品</div>
-          <div class="status todo">待启动</div>
-        </div>
-        <div class="progress-item">
-          <div>品牌矩阵直播间裂变</div>
-          <div class="status todo">待启动</div>
-        </div>
-      </div>
-    </div>
-  </div>
 </div>
 
 <!-- 拼概率 · L1 基建对照表 浮层 -->
@@ -1463,8 +1203,6 @@
   const openModal = id => document.getElementById(id)?.classList.add('show');
   const closeModal = id => document.getElementById(id)?.classList.remove('show');
 
-  document.getElementById('ctr-sales-card')?.addEventListener('click', () => openModal('ctr-sales-modal'));
-  document.getElementById('cvr-sales-card')?.addEventListener('click', () => openModal('cvr-sales-modal'));
   document.getElementById('pin-chip')?.addEventListener('click', () => openModal('pin-modal'));
 
   document.querySelectorAll('.modal-close').forEach(btn => {
