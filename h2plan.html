@@ -44,14 +44,15 @@
 
   /* 主公式横幅：客户收入 = 概率 × （商品力 × 内容力 × 经营力 × 品牌力） */
   .master-formula {
-    grid-column: 1 / 6;
+    grid-column: 1 / -1;
     margin-top: 20px;
     display: flex;
     align-items: stretch;
     justify-content: center;
-    flex-wrap: wrap;
-    gap: 14px;
-    padding: 16px 24px;
+    flex-wrap: nowrap;
+    white-space: nowrap;
+    gap: 10px;
+    padding: 16px 20px;
     background: linear-gradient(90deg, #fff7ed 0%, #f8fafc 50%, #eff6ff 100%);
     border: 1px solid #e2e8f0;
     border-radius: 14px;
@@ -102,6 +103,7 @@
     font-size: 12px;
     font-weight: 500;
     opacity: 0.75;
+    white-space: nowrap;
   }
   .mf-prob {
     background: #fed7aa;
@@ -118,7 +120,8 @@
   .mf-group {
     display: flex;
     align-items: stretch;
-    gap: 8px;
+    gap: 6px;
+    flex-wrap: nowrap;
   }
   .mf-paren {
     align-self: center;
@@ -126,9 +129,11 @@
     font-weight: 200;
     color: #94a3b8;
     line-height: 1;
+    flex-shrink: 0;
   }
   .mf-group .mf-times { font-size: 20px; }
-  .mf-group .mf-term { padding: 10px 16px; }
+  .mf-group .mf-term { padding: 10px 14px; }
+  .mf-term { flex-shrink: 0; }
   .mf-goods   { background: #dbeafe; color: #1e40af; border: 1px solid #bfdbfe; }
   .mf-content { background: #d1fae5; color: #065f46; border: 1px solid #a7f3d0; }
   .mf-ops     { background: #cffafe; color: #155e75; border: 1px solid #a5f3fc; }
