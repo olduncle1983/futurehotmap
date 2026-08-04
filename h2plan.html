@@ -1,1285 +1,1112 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
-<head>
+<html lang="zh-CN" data-theme="blue"><head>
 <meta charset="UTF-8">
-<title>食品H2规划</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>食品饮料行业 2026 半年总结与 H2 规划</title>
 <style>
+  /* ============ 5 套预置主题 ============ */
+  :root[data-theme="blue"] {
+    --primary: #1E40AF; --primary-light: #2563EB; --primary-bg: #EFF6FF;
+    --accent: #DC2626; --accent-bg: #FEF2F2;
+    --success: #16A34A; --gold: #F59E0B;
+    --text-primary: #1E293B; --text-secondary: #475569; --text-muted: #94A3B8;
+    --bg-page: #F5F3EC; --bg-card: #FFFFFF; --border: #E2E8F0;
+  }
+  :root[data-theme="brown"] {
+    --primary: #8B6914; --primary-light: #B8860B; --primary-bg: #FAF5E6;
+    --accent: #C0392B; --accent-bg: #FDF2EE;
+    --success: #6B8E23; --gold: #D4A017;
+    --text-primary: #3E2723; --text-secondary: #5D4037; --text-muted: #8D7B68;
+    --bg-page: #F5F1E8; --bg-card: #FFFEF9; --border: #E8DCC4;
+  }
+  :root[data-theme="green"] {
+    --primary: #166534; --primary-light: #16A34A; --primary-bg: #F0FDF4;
+    --accent: #C2410C; --accent-bg: #FFF7ED;
+    --success: #15803D; --gold: #CA8A04;
+    --text-primary: #14532D; --text-secondary: #365314; --text-muted: #84A98C;
+    --bg-page: #F1F8F4; --bg-card: #FFFFFF; --border: #D1E7DD;
+  }
+  :root[data-theme="red"] {
+    --primary: #DC2626; --primary-light: #EF4444; --primary-bg: #FEF2F2;
+    --accent: #B45309; --accent-bg: #FFFBEB;
+    --success: #15803D; --gold: #FBBF24;
+    --text-primary: #7F1D1D; --text-secondary: #991B1B; --text-muted: #B91C1C;
+    --bg-page: #FFF5F5; --bg-card: #FFFFFF; --border: #FECACA;
+  }
+  :root[data-theme="purple"] {
+    --primary: #7C3AED; --primary-light: #A855F7; --primary-bg: #F5F3FF;
+    --accent: #DB2777; --accent-bg: #FDF2F8;
+    --success: #059669; --gold: #F59E0B;
+    --text-primary: #1E1B4B; --text-secondary: #4338CA; --text-muted: #818CF8;
+    --bg-page: #F8FAFF; --bg-card: #FFFFFF; --border: #DDD6FE;
+  }
+
+  /* ============ 四力固定语义色（不随主题变，保持公式条辨识度） ============ */
   :root {
-    --primary: #3b82f6;
-    --primary-dark: #2563eb;
-    --primary-soft: #eff6ff;
-    --accent: #f97316;
-    --accent-soft: #fff7ed;
-    --text: #0f172a;
-    --text-muted: #64748b;
-    --border: #e2e8f0;
-    --bg: #f8fafc;
-    --card: #ffffff;
+    --force-diligence: #E11D48;   /* 勤奋度 ·玫红（放大器） */
+    --force-diligence-bg: #FFF1F2;
+    --force-invest:   #2563EB;    /* 投放力 · 蓝 */
+    --force-invest-bg: #EFF6FF;
+    --force-goods:    #16A34A;    /* 商品力 · 绿 */
+    --force-goods-bg: #F0FDF4;
+    --force-content:  #7C3AED;    /* 内容力 · 紫 */
+    --force-content-bg: #F5F3FF;
+    --force-ops:      #EA580C;    /* 经营力 · 橙 */
+    --force-ops-bg:#FFF7ED;
   }
+
   * { margin: 0; padding: 0; box-sizing: border-box; }
-  body {
-    background: var(--bg);
-    font-family: -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif;
-    color: var(--text);
-    padding: 32px 24px;
-    min-height: 100vh;
-    line-height: 1.55;
-  }
-  .wrap {
-    max-width: 1240px;
-    margin: 0 auto;
+  html, body {
+    font-family: -apple-system, BlinkMacSystemFont, 'HarmonyOS Sans SC',
+                 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
+    background: var(--bg-page);
+    color: var(--text-primary);
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
   }
 
-  /* 标题 */
-  .title {
-    font-size: 20px;
-    font-weight: 600;
-    color: white;
-    padding: 16px 24px;
-    background: linear-gradient(90deg, var(--primary-dark), var(--primary));
-    border-radius: 10px;
-    margin-bottom: 28px;
-    box-shadow: 0 4px 14px rgba(59,130,246,0.25);
+  /* ============ 主题切换器 ============ */
+  #theme-switcher {
+    position: fixed; top: 16px; right: 16px;
+    display: flex; gap: 6px;
+    background: rgba(255,255,255,0.95);
+    padding: 6px; border-radius: 24px;
+    box-shadow: 0 4px 16px rgba(0,0,0,0.1);
+    z-index: 9999;
   }
+  #theme-switcher button {
+    width: 24px; height: 24px; border-radius: 50%;
+    border: 2px solid transparent; cursor: pointer;
+    transition: transform 0.15s ease, border-color 0.15s ease;
+  }
+  #theme-switcher button:hover { transform: scale(1.15); }
+  #theme-switcher button.active { border-color: #fff; box-shadow: 0 0 0 2px #1e293b; }
+  @media print { #theme-switcher { display: none !important; } }
 
-  /* 主公式横幅：客户收入 = 概率 × （商品力 × 内容力 × 经营力 × 品牌力） */
-  .master-formula {
-    grid-column: 1 / -1;
-    margin-top: 20px;
-    display: flex;
-    align-items: stretch;
-    justify-content: center;
-    flex-wrap: nowrap;
-    white-space: nowrap;
-    gap: 10px;
-    padding: 16px 20px;
-    background: linear-gradient(90deg, #fff7ed 0%, #f8fafc 50%, #eff6ff 100%);
-    border: 1px solid #e2e8f0;
-    border-radius: 14px;
-    box-shadow: 0 1px 2px rgba(15,23,42,0.04);
+  /* ============ 导出按钮 ============ */
+  #export-btn {
+    position: fixed; bottom: 24px; right: 24px;
+    padding: 12px 20px;
+    background: #1E293B; color: #fff; border: none;
+    border-radius: 24px;
+    font-size: 14px; font-weight: 600;
+    cursor: pointer;
+    box-shadow: 0 4px 16px rgba(0,0,0,0.2);
+    z-index: 9999;
+    transition: transform 0.15s ease, background 0.15s ease;
   }
-  .mf-label {
-    align-self: center;
-    font-size: 20px;
-    font-weight: 800;
-    color: var(--text);
-    letter-spacing: 1px;
+  #export-btn:hover { transform: translateY(-2px); background: #0F172A; }
+  #export-btn:disabled { opacity: 0.6; cursor: wait; }
+  @media print { #export-btn { display: none !important; } }
+
+  /* ============ 另存为按钮 ============ */
+  #save-btn {
+    position: fixed;
+    bottom: 24px; right: 172px;
+    padding: 12px 20px;
+    background: var(--primary); color: #fff; border: none;
+    border-radius: 24px;
+    font-size: 14px; font-weight: 600;
+    cursor: pointer;
+    box-shadow: 0 4px 16px rgba(0,0,0,0.2);
+    z-index: 9999;
+    transition: transform 0.15s ease, background 0.15s ease;
   }
-  .mf-eq, .mf-times {
-    align-self: center;
-    font-size: 26px;
-    font-weight: 300;
-    color: #94a3b8;
-  }
-  .mf-term {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    gap: 4px;
-    padding: 10px 22px;
-    border-radius: 10px;
-    text-decoration: none;
-    transition: transform .15s ease, box-shadow .15s ease, filter .15s ease;
-  }
-  .mf-term:hover {
-    transform: translateY(-1px);
-    box-shadow: 0 4px 14px rgba(15,23,42,0.08);
-    filter: brightness(1.02);
-  }
-  .mf-term-name {
-    font-size: 18px;
-    font-weight: 800;
-    letter-spacing: 0.5px;
-  }
-  .mf-term-name em {
-    font-style: normal;
-    font-size: 13px;
-    font-weight: 600;
-    margin-left: 4px;
-    opacity: 0.75;
-  }
-  .mf-term-sub {
+  #save-btn:hover { transform: translateY(-2px); background: var(--primary-light); }
+  #save-btn:disabled { opacity: 0.6; cursor: wait; }
+  @media print { #save-btn { display: none !important; } }
+
+  /* ============ 编辑提示条============ */
+  #edit-hint {
+    position: fixed;
+    top: 16px; left: 16px;
+    padding: 6px 14px;
+    background: rgba(30,41,59,0.85);
+    color: #fff;
+    border-radius: 16px;
     font-size: 12px;
-    font-weight: 500;
-    opacity: 0.75;
-    white-space: nowrap;
+    font-weight: 600;
+    letter-spacing: 0.3px;
+    z-index: 9999;
+    box-shadow: 0 4px 16px rgba(0,0,0,0.15);
+    transition: opacity 0.3s ease;
   }
-  .mf-prob {
-    background: #fed7aa;
-    color: #9a3412;
-    border: 1px solid #fdba74;
-  }
-  .mf-ecpm {
-    background: #dbeafe;
-    color: #1e40af;
-    border: 1px solid #bfdbfe;
-  }
+  #edit-hint.fade-out { opacity: 0; }
+  @media print { #edit-hint { display: none !important; } }
 
-  /* 四力组合（括号包裹） */
-  .mf-group {
-    display: flex;
-    align-items: stretch;
-    gap: 6px;
-    flex-wrap: nowrap;
-  }
-  .mf-paren {
-    align-self: center;
-    font-size: 44px;
-    font-weight: 200;
-    color: #94a3b8;
-    line-height: 1;
-    flex-shrink: 0;
-  }
-  .mf-group .mf-times { font-size: 20px; }
-  .mf-group .mf-term { padding: 10px 14px; }
-  .mf-term { flex-shrink: 0; }
-  .mf-goods   { background: #dbeafe; color: #1e40af; border: 1px solid #bfdbfe; }
-  .mf-content { background: #d1fae5; color: #065f46; border: 1px solid #a7f3d0; }
-  .mf-ops     { background: #cffafe; color: #155e75; border: 1px solid #a5f3fc; }
-  .mf-brand   { background: #ede9fe; color: #5b21b6; border: 1px solid #ddd6fe; }
-
-  /* 公式主体 */
-  .formula {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 20px;
-    align-items: stretch;
-    position: relative;
-  }
-  /* 概率 → 勤奋度 连线层 */
-  .prob-link {
-    position: absolute;
-    left: 0; top: 0;
-    pointer-events: none;
-    overflow: visible;
-    z-index: 4;
-  }
-  .col {
-    display: flex;
-    flex-direction: column;
-    min-width: 0;
-  }
-  .multiply {
-    font-size: 36px;
-    font-weight: 300;
-    color: #94a3b8;
-    user-select: none;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    padding: 0 4px;
-    align-self: end;
-    height: 102px;   /* 与 .block 高度一致，使 × 与 CTR/CVR/BID 色块垂直居中对齐 */
-  }
-
-  /* 上方"角色动作"卡片组 */
-  .roles {
-    display: flex;
-    flex-direction: column;
-    gap: 12px;
-    flex: 1;
-    margin-bottom: 16px;
-  }
-  /* 透明占位：用于让 CTR 列与 CVR 列的「行业动作」顶部对齐 */
-  .align-spacer {
-    visibility: hidden;
-    pointer-events: none;
-  }
-  .role-card {
-    background: var(--card);
-    border: 1px solid var(--border);
-    border-radius: 10px;
+  /* ============ 主容器 ============ */
+  .snapshot {
+    max-width: 1200px;
+    margin: 24px auto;
+    background: var(--bg-card);
+    border-radius: 16px;
+    box-shadow: 0 8px 40px rgba(0,0,0,0.06);
     overflow: hidden;
-    box-shadow: 0 1px 3px rgba(15,23,42,0.04);
-    transition: all 0.2s ease;
   }
-  .role-card .role-head {
-    padding: 10px 14px;
-    font-size: 12px;
-    font-weight: 700;
-    letter-spacing: 0.5px;
-    color: white;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
+  .snapshot[contenteditable="true"]:focus { outline: none; }
+  .snapshot[contenteditable="true"] *:hover {
+    outline: 1px dashed rgba(30, 64, 175, 0.15);
+    outline-offset: 2px;
   }
-  .role-card.sales .role-head { background: var(--primary); }
-  .role-card.ops   .role-head { background: var(--accent); }
-  .role-card .role-body {
-    padding: 12px 14px 14px;
-  }
-  .role-card.clickable { cursor: pointer; }
-  .role-card.clickable:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 8px 20px rgba(15,23,42,0.08);
-    border-color: var(--primary);
-  }
-  .role-hint {
-    font-size: 11px;
-    font-weight: 400;
-    opacity: 0.9;
-  }
+  @media print { .snapshot[contenteditable="true"] *:hover { outline: none; } }
 
-  /* 增长动作 → 行业动作 输送箭头 */
-  .feed-arrow {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 2px;
-    margin: -4px 0 -4px;
-    color: var(--primary);
-    font-size: 11px;
-    font-weight: 600;
-    letter-spacing: 0.5px;
-  }
-  .feed-arrow .line {
-    width: 2px;
-    height: 14px;
-    background: var(--primary);
-  }
-  .feed-arrow .tip {
-    width: 0;
-    height: 0;
-    border-left: 6px solid transparent;
-    border-right: 6px solid transparent;
-    border-top: 8px solid var(--primary);
-    margin-top: -1px;
-  }
-  .feed-arrow .label {
-    margin-top: 2px;
-    padding: 2px 8px;
-    background: var(--primary-soft);
-    color: var(--primary-dark);
-    border-radius: 4px;
-  }
-
-  .lane + .lane { margin-top: 10px; }
-  .lane-name {
-    font-size: 12px;
-    font-weight: 600;
-    color: var(--text);
-    margin-bottom: 4px;
-    display: inline-block;
-    padding: 2px 8px;
-    background: var(--primary-soft);
-    color: var(--primary-dark);
-    border-radius: 4px;
-  }
-  .role-card.ops .lane-name {
-    background: var(--accent-soft);
-    color: #c2410c;
-  }
-  .lane-items {
-    font-size: 12px;
-    color: var(--text-muted);
-    padding-left: 10px;
-  }
-  /* lane 内嵌的背景说明：小字 + 浅色卡片 */
-  .lane-note {
-    margin-top: 8px;
-    padding-left: 10px;
-    display: flex;
-    flex-direction: column;
-    gap: 6px;
-  }
-  .lane-note-bg, .lane-note-act {
-    font-size: 11px;
-    line-height: 1.55;
-    color: var(--text-muted);
-    padding: 6px 8px;
-    border-radius: 4px;
-    background: #f8fafc;
-    border-left: 2px solid #cbd5e1;
-  }
-  .lane-note-bg b { color: #64748b; font-weight: 700; }
-  .lane-note-act {
-    background: #fff7ed;
-    border-left-color: var(--accent);
-    color: #7c2d12;
-  }
-  .lane-note-act b { color: #c2410c; font-weight: 700; }
-
-  /* H1 → H2 阶段卡（商品力） */
-  .role-card.stage .role-head { background: #0f766e; }
-  .stage-lane {
-    padding: 10px 12px;
-    border-radius: 6px;
-    border-left: 3px solid;
-  }
-  .stage-lane.done { background: #f0fdf4; border-left-color: #16a34a; }
-  .stage-lane.todo { background: #fff7ed; border-left-color: var(--accent); }
-  .stage-lane + .stage-lane { margin-top: 10px; }
-  .stage-tag {
-    display: inline-block;
-    font-size: 11px;
-    font-weight: 800;
-    padding: 2px 10px;
-    border-radius: 999px;
-    margin-bottom: 6px;
-    letter-spacing: 0.5px;
-  }
-  .stage-tag.done { background: #dcfce7; color: #15803d; border: 1px solid #86efac; }
-  .stage-tag.todo { background: #ffedd5; color: #c2410c; border: 1px solid #fdba74; }
-  .stage-lane .lane-items { padding-left: 4px; }
-  .stage-lane .lane-items div::before { background: #16a34a; }
-  .stage-lane.todo .lane-items div::before { background: var(--accent); }
-  .stage-lane .lane-items b { color: var(--text); font-weight: 700; }
-  .stage-foot {
-    margin-top: 10px;
-    font-size: 11px;
-    line-height: 1.6;
-    color: #64748b;
-    padding: 6px 8px;
-    background: #f8fafc;
-    border-left: 2px solid #cbd5e1;
-    border-radius: 4px;
-  }
-  .lane-items div {
+  /* ============ 头部 Brand Bar ============ */
+  .brand-bar {
+    padding: 28px 40px 20px;
+    background: linear-gradient(180deg, #FDFBF5 0%, #FFFFFF 100%);
+    border-bottom: 1px solid var(--border);
     position: relative;
-    padding: 2px 0 2px 10px;
-    word-break: keep-all;
-    overflow-wrap: break-word;
-    line-break: strict;
   }
-  .lane-items div::before {
-    content: "";
+  .brand-bar h1 {
+    font-size: 30px;
+    font-weight: 800;
+    color: var(--text-primary);
+    letter-spacing: 1px;
+    margin-bottom: 8px;
+  }
+  .brand-bar .brand-meta {
+    font-size: 13px;
+    color: var(--text-muted);
+    letter-spacing: 0.5px;
+  }
+  .brand-bar .brand-tag {
     position: absolute;
-    left: 0;
-    top: 10px;
-    width: 4px;
-    height: 4px;
-    background: var(--primary);
-    border-radius: 50%;
-  }
-  .role-card.ops .lane-items div::before {
-    background: var(--accent);
-  }
-  /* 流程箭头：1 推出 2 —— 把红点替换为下箭头 */
-  .lane-items div.with-arrow {
-    margin-top: 6px;
-    padding-left: 16px;
-  }
-  .lane-items div.with-arrow::before {
-    content: "↓";
-    background: transparent;
-    width: auto;
-    height: auto;
-    color: #c2410c;
-    font-size: 14px;
+    top: 32px; right: 40px;
+    padding: 6px 14px;
+    background: var(--primary-bg);
+    color: var(--primary);
+    border-radius: 4px;
+    font-size: 12px;
     font-weight: 700;
-    line-height: 1;
-    top: 4px;
-    left: 0;
-    border-radius: 0;
+    letter-spacing: 1px;
   }
 
-  /* 共同目标箭头 */
-  .merge-arrow {
-    text-align: center;
-    color: var(--text-muted);
-    font-size: 11px;
-    margin: 0 0 10px;
-    user-select: none;
-    position: relative;
-  }
-  .merge-arrow::before,
-  .merge-arrow::after {
-    content: "";
-    display: inline-block;
-    width: 28%;
-    height: 1px;
-    background: var(--border);
-    vertical-align: middle;
-    margin: 0 10px;
-  }
-
-  /* 底部指标色块 */
-  .block {
-    padding: 40px 20px;
+  /* ============ 公式条（核心视觉锚点） ============ */
+  .formula-strip {
+    margin: 24px 40px 8px;
+    padding: 18px 20px;
+    background: #FCFBF7;
+    border: 1px dashed #D4C9A8;
     border-radius: 12px;
-    text-align: center;
-    color: white;
-    cursor: pointer;
-    transition: all 0.25s ease;
-    text-decoration: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    flex-wrap: nowrap;
+  }
+  .f-label {
+    font-size: 15px;
+    font-weight: 800;
+    color: var(--text-primary);
+    letter-spacing: 1px;
+    padding-right: 4px;
+  }
+  .f-eq {
+    font-size: 22px;
+    font-weight: 800;
+    color: var(--text-secondary);
+    padding: 0 2px;
+  }
+  .f-mult {
+    font-size: 22px;
+    font-weight: 800;
+    color: #94A3B8;
+    padding: 0 2px;
+  }
+  .f-chip {
+    padding: 10px 16px;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 800;
+    letter-spacing: 0.5px;
+    white-space: nowrap;
+  }
+  .f-chip.f-diligence { background: var(--force-diligence-bg); color: var(--force-diligence); border: 1px solid #FBCFE0; }
+  .f-chip.f-invest    { background: var(--force-invest-bg);    color: var(--force-invest);    border: 1px solid #BFDBFE; }
+  .f-chip.f-goods     { background: var(--force-goods-bg);     color: var(--force-goods);     border: 1px solid #BBF7D0; }
+  .f-chip.f-content   { background: var(--force-content-bg);   color: var(--force-content);   border: 1px solid #DDD6FE; }
+  .f-chip.f-ops       { background: var(--force-ops-bg);       color: var(--force-ops);       border: 1px solid #FED7AA; }
+
+  .f-paren {
+    font-size: 32px;
+    font-weight: 300;
+    color: #94A3B8;
+    padding: 0 4px;
+    line-height: 1;
+  }
+  .f-group {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 10px;
+    background: rgba(255,255,255,0.6);
+    border-radius: 10px;
+  }
+
+  /* ============ 主体布局（两区：对齐组 + 经营力） ============ */
+  .main-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 14px;
+    padding: 20px 40px 24px;
+  }
+
+  /* 力柱 · 通用 */
+  .force-col {
+    background: var(--bg-card);
+    border-radius: 12px;
+    overflow: hidden;
+    border: 1px solid var(--border);
     display: flex;
     flex-direction: column;
-    justify-content: center;
-    background: linear-gradient(135deg, var(--primary-dark), var(--primary));
-    box-shadow: 0 6px 16px rgba(59,130,246,0.25);
-    margin-top: auto;
   }
-  .block:hover {
-    transform: translateY(-3px);
-    box-shadow: 0 12px 26px rgba(59,130,246,0.35);
+  .force-header {
+    padding: 12px 16px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    color: #fff;
   }
-  .block .name {
-    font-size: 22px;
+  .force-header .fh-title {
+    font-size: 16px;
+    font-weight: 800;
+    letter-spacing: 1px;
+  }
+  .force-header .fh-badge {
+    font-size: 11px;
     font-weight: 700;
+    padding: 3px 8px;
+    background: rgba(255,255,255,0.25);
+    border-radius: 10px;
     letter-spacing: 0.5px;
   }
+  .force-col.col-invest  .force-header { background: var(--force-invest); }
+  .force-col.col-goods   .force-header { background: var(--force-goods); }
+  .force-col.col-content .force-header { background: var(--force-content); }
+  .force-col.col-ops     .force-header { background: var(--force-ops); }
 
-  /* 对齐：只放 block 的列（没有上方双栏），底部对齐 */
-  .col.only-block { justify-content: flex-end; }
-
-  /* BID 列：经营力卡从顶部开始（与 CTR/CVR 的「行业动作」对齐），merge-arrow 推到底使色块对齐 */
-  .col.bid-col .roles { flex: 0 0 auto; margin-bottom: 16px; }
-  .col.bid-col .merge-arrow { margin-top: auto; }
-  .col.bid-col .role-card { max-width: 100%; }
-
-  /* 公式右侧的竖向分隔线 */
-  .divider-vert {
-    width: 1px;
-    align-self: stretch;
-    background: var(--line);
-    margin: 0 4px;
-  }
-
-  /* 小店版如翼 列：贯穿整个公式区高度的长竖栏 */
-  .col.ruyi-col {
-    justify-content: stretch;
-    min-width: 140px;
-    padding: 0;
-  }
-  .ruyi-block {
+  .force-body {
+    padding: 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
     flex: 1;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    gap: 18px;
-    padding: 24px 16px;
-    border-radius: 12px;
-    background: linear-gradient(180deg, #eef4ff 0%, #dbeafe 100%);
-    border: 1px solid #bfdbfe;
-    color: var(--primary-dark);
-    box-shadow: 0 2px 6px rgba(59,130,246,0.12);
-  }
-  .ruyi-block .ruyi-title {
-    font-size: 16px;
-    font-weight: 700;
-    letter-spacing: 2px;
-    writing-mode: vertical-rl;
-    text-orientation: upright;
-    line-height: 1.6;
-  }
-  .ruyi-block .ruyi-divider {
-    width: 24px;
-    height: 1px;
-    background: #93c5fd;
-  }
-  .ruyi-block .ruyi-desc {
-    font-size: 13px;
-    font-weight: 600;
-    color: #1e40af;
-    writing-mode: vertical-rl;
-    text-orientation: upright;
-    letter-spacing: 1px;
-    line-height: 1.7;
   }
 
-  /* 食品饮料客户勤奋度检查 横跨色块 */
-  .diligence-bar {
-    grid-column: 1 / 2;
-    margin-top: 30px;
-    padding: 14px 22px;
-    border-radius: 12px;
-    background: #fed7aa;
-    border: 1px solid #fdba74;
-    color: #9a3412;
-    box-shadow: 0 2px 6px rgba(249, 115, 22, 0.15);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-  }
-  .diligence-bar .diligence-title {
-    font-size: 15px;
-    font-weight: 700;
-    letter-spacing: 1px;
-    text-align: center;
-  }
-
-  /* 商品力 · 增加供给（位于商品力色块上方，与之对齐） */
-  .goods-col {
-    grid-column: 2 / 3;
-    align-self: end;
-  }
-
-  /* 商品力 · 用户痛点（与勤奋度同排，位于商品力色块下方） */
-  .pain-col {
-    grid-column: 2 / 3;
-    grid-row: 3 / 5;
-    align-self: start;
-    margin-top: 30px;
-  }
-
-  /* 检查下方两个色块（竖向排列） */
-  .diligence-actions {
-    grid-column: 1 / 2;
-    margin-top: 12px;
-    display: grid;
-    grid-template-columns: 1fr;
-    gap: 16px;
-    align-items: start;
-  }
-  .diligence-chip {
-    padding: 14px 22px;
-    border-radius: 12px;
-    background: #fed7aa;
-    border: 1px solid #fdba74;
-    color: #9a3412;
-    box-shadow: 0 2px 6px rgba(249, 115, 22, 0.15);
-    font-size: 15px;
-    font-weight: 700;
-    letter-spacing: 1px;
-    text-align: center;
-  }
-  .diligence-col {
-    display: flex;
-    flex-direction: column;
-    gap: 12px;
-  }
-
-  /* 拼概率：色块内嵌详细说明 */
-  .diligence-chip.pin-chip {
-    text-align: left;
-    padding: 18px 20px;
-    line-height: 1.7;
-    letter-spacing: 0;
-    cursor: pointer;
-    transition: transform 0.15s ease, box-shadow 0.15s ease;
-  }
-  .diligence-chip.pin-chip:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 6px 16px rgba(249, 115, 22, 0.25);
-  }
-  .pin-chip .pin-head {
-    font-size: 15px;
-    font-weight: 700;
-    letter-spacing: 1px;
-    text-align: center;
-    margin-bottom: 12px;
-    padding-bottom: 10px;
-    border-bottom: 1px solid #fdba74;
+  /* 事件卡片 */
+  .event {
+    background: #FDFDFB;
+    border-radius: 8px;
+    padding: 12px 12px 12px 14px;
+    border: 1px solid #EEEAE0;
     position: relative;
+    padding-left: 18px;
   }
-  .pin-chip .pin-more {
-    display: block;
-    margin-top: 6px;
-    font-size: 12px;
-    font-weight: 600;
-    color: #c2410c;
-    letter-spacing: 0;
+  .event::before {
+    content: '';
+    position: absolute;
+    left: 6px; top: 12px; bottom: 12px;
+    width: 3px;
+    border-radius: 2px;
   }
-  .pin-chip .pin-title {
-    font-size: 15px;
-    font-weight: 700;
-    color: #7c2d12;
-    margin-bottom: 8px;
-  }
-  .pin-chip .pin-desc {
-    font-size: 13px;
-    font-weight: 500;
-    color: #9a3412;
-    margin-bottom: 6px;
-  }
-  .pin-chip .pin-desc b {
-    color: #7c2d12;
-    font-weight: 700;
-  }
-  .pin-chip .pin-highlight {
-    font-size: 13px;
-    font-weight: 700;
-    color: #c2410c;
-    margin-bottom: 12px;
-  }
-  .pin-chip .pin-label {
-    font-size: 12px;
-    font-weight: 600;
-    color: #9a3412;
-    margin-bottom: 8px;
-  }
-  .pin-chip .pin-tags {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
-  }
-  .pin-chip .pin-tags span {
-    padding: 5px 12px;
-    border: 1px solid #fb923c;
-    border-radius: 6px;
-    font-size: 12px;
-    font-weight: 600;
-    color: #9a3412;
-    background: #ffffff;
-  }
+  .col-invest  .event::before { background: var(--force-invest); }
+  .col-goods   .event::before { background: var(--force-goods); }
+  .col-content .event::before { background: var(--force-content); }
+  .col-ops     .event::before { background: var(--force-ops); }
 
-  /* 卷工具：复用 pin-chip 的排版，单独的核心命题块 */
-  .diligence-chip.tool-chip {
-    text-align: left;
-    padding: 18px 20px;
-    line-height: 1.7;
-    letter-spacing: 0;
-  }
-  .tool-chip .pin-head {
-    font-size: 15px;
-    font-weight: 700;
-    letter-spacing: 1px;
-    text-align: center;
-    margin-bottom: 12px;
-    padding-bottom: 10px;
-    border-bottom: 1px solid #fdba74;
-  }
-  .tool-chip .pin-title {
-    font-size: 15px;
-    font-weight: 700;
-    color: #7c2d12;
-    margin-bottom: 8px;
-  }
-  .tool-chip .pin-desc {
-    font-size: 13px;
-    font-weight: 500;
-    color: #9a3412;
-    margin-bottom: 6px;
-  }
-  .tool-chip .pin-desc b {
-    color: #7c2d12;
-    font-weight: 700;
-  }
-  .tool-chip .pin-highlight {
-    font-size: 13px;
-    font-weight: 700;
-    color: #c2410c;
-    margin-bottom: 12px;
-  }
-  .tool-chip .pin-label {
-    font-size: 12px;
-    font-weight: 600;
-    color: #9a3412;
-    margin-bottom: 8px;
-  }
-  .tool-chip .pin-tags {
+  .event-header {
     display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
-    margin-bottom: 14px;
-  }
-  .tool-chip .pin-tags span {
-    padding: 5px 12px;
-    border: 1px solid #fb923c;
-    border-radius: 6px;
-    font-size: 12px;
-    font-weight: 600;
-    color: #9a3412;
-    background: #ffffff;
-  }
-  .tool-core {
-    margin-top: 4px;
-    padding: 12px 14px;
-    border: 1px solid #fdba74;
-    border-radius: 10px;
-    background: rgba(255,255,255,0.5);
-  }
-  .tool-core-label {
-    font-size: 12px;
-    font-weight: 700;
-    color: #7c2d12;
+    align-items: center;
+    gap: 6px;
     margin-bottom: 6px;
+    flex-wrap: wrap;
   }
-  .tool-core-title {
+  .event-title {
     font-size: 14px;
     font-weight: 700;
-    color: #7c2d12;
-    margin-bottom: 4px;
-  }
-  .tool-core-desc {
-    font-size: 12px;
-    color: #9a3412;
-  }
-
-  .info {
-    margin-top: 24px;
-    padding: 12px 18px;
-    background: #fffbeb;
-    border-left: 3px solid #f59e0b;
-    font-size: 12px;
-    color: #78350f;
-    border-radius: 6px;
-  }
-
-  /* 浮层 */
-  .modal-mask {
-    position: fixed; inset: 0;
-    background: rgba(15,23,42,0.55);
-    display: none;
-    align-items: center;
-    justify-content: center;
-    z-index: 100;
-    padding: 24px;
-    backdrop-filter: blur(2px);
-  }
-  .modal-mask.show { display: flex; }
-  .modal {
-    background: white;
-    border-radius: 12px;
-    max-width: 640px;
-    width: 100%;
-    max-height: 85vh;
-    overflow-y: auto;
-    box-shadow: 0 20px 60px rgba(15,23,42,0.3);
-    animation: modalIn 0.2s ease;
-  }
-  @keyframes modalIn {
-    from { opacity: 0; transform: translateY(12px); }
-    to   { opacity: 1; transform: translateY(0); }
-  }
-  .modal-header {
-    padding: 16px 22px;
-    background: linear-gradient(90deg, var(--primary-dark), var(--primary));
-    color: white;
-    border-radius: 12px 12px 0 0;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-  }
-  .modal-title { font-size: 15px; font-weight: 600; }
-  .modal-close {
-    cursor: pointer;
-    font-size: 22px;
-    line-height: 1;
-    background: none;
-    border: none;
-    color: white;
-    opacity: 0.85;
-  }
-  .modal-close:hover { opacity: 1; }
-  .modal-body { padding: 18px 22px 22px; }
-
-  /* 深色版浮层（拼概率 - L1 基建对照表） */
-  .modal.modal-dark {
-    background: #0b1220;
-    color: #e2e8f0;
-    max-width: 1080px;
-  }
-  .modal.modal-dark .modal-header {
-    background: linear-gradient(90deg, #1e293b, #0f172a);
-    color: #e2e8f0;
-  }
-  .pin-modal-body { padding: 22px 28px 28px; }
-  .pin-modal-top { margin-bottom: 18px; }
-  .pin-modal-tag {
-    display: inline-block;
-    padding: 4px 12px;
-    border: 1px solid #334155;
-    border-radius: 999px;
-    font-size: 12px;
-    color: #94a3b8;
-    margin-bottom: 14px;
-  }
-  .pin-modal-h1 {
-    font-size: 26px;
-    font-weight: 800;
-    color: #f1f5f9;
-    line-height: 1.3;
-    margin-bottom: 10px;
-  }
-  .pin-modal-h1 .accent {
-    background: linear-gradient(90deg, #fb923c, #f472b6);
-    -webkit-background-clip: text;
-    background-clip: text;
-    color: transparent;
-  }
-  .pin-modal-lead {
-    font-size: 13px;
-    color: #cbd5e1;
-    line-height: 1.7;
-  }
-  .pin-modal-lead b { color: #f1f5f9; font-weight: 700; }
-
-  .pin-modal-grid {
-    display: grid;
-    grid-template-columns: 1fr 220px;
-    gap: 16px;
-  }
-
-  .pin-table-wrap {
-    background: #0f172a;
-    border: 1px solid #1e293b;
-    border-radius: 12px;
-    padding: 18px 18px 0;
-  }
-  .pin-table-head {
-    display: flex;
-    align-items: baseline;
-    gap: 12px;
-    margin-bottom: 14px;
-  }
-  .pin-table-head .t {
-    font-size: 14px;
-    font-weight: 700;
-    color: #f1f5f9;
-  }
-  .pin-table-head .s {
-    font-size: 12px;
-    color: #64748b;
-  }
-  .pin-table {
-    width: 100%;
-    border-collapse: collapse;
-    font-size: 13px;
-  }
-  .pin-table th, .pin-table td {
-    padding: 12px 8px;
-    text-align: right;
-    border-bottom: 1px solid #1e293b;
-  }
-  .pin-table th:first-child, .pin-table td:first-child {
-    text-align: left;
-    color: #94a3b8;
-    font-weight: 500;
-  }
-  .pin-table thead th {
-    color: #94a3b8;
-    font-weight: 600;
-    font-size: 12px;
-  }
-  .pin-table thead th .sub {
-    display: block;
-    font-size: 11px;
-    color: #64748b;
-    font-weight: 400;
+    color: var(--text-primary);
+    line-height: 1.4;
     margin-top: 2px;
   }
-  .pin-table .col-tail   { color: #fbbf24; font-weight: 700; }
-  .pin-table .col-mid    { color: #34d399; font-weight: 700; }
-  .pin-table .col-head   { color: #60a5fa; font-weight: 700; }
-  .pin-table .col-jump   { color: #94a3b8; }
-  .pin-table tbody tr:last-child td { border-bottom: none; }
-
-  .pin-warn {
-    margin: 14px 0 6px;
-    padding: 14px 16px;
-    background: rgba(251, 191, 36, 0.08);
-    border: 1px solid rgba(251, 191, 36, 0.35);
-    border-radius: 10px;
-    font-size: 13px;
-    line-height: 1.7;
-    color: #fde68a;
-  }
-  .pin-warn b { color: #fbbf24; }
-  .pin-warn .em { color: #fb923c; font-weight: 700; }
-
-  .pin-side { display: flex; flex-direction: column; gap: 12px; }
-  .pin-side-card {
-    background: #0f172a;
-    border: 1px solid #1e293b;
-    border-radius: 12px;
-    padding: 16px 18px;
-  }
-  .pin-side-card .label {
+  .event-desc {
     font-size: 12px;
-    color: #94a3b8;
-    margin-bottom: 8px;
+    color: var(--text-secondary);
+    line-height: 1.55;
+    margin-top: 6px;
   }
-  .pin-side-card .big {
-    font-size: 36px;
-    font-weight: 800;
-    line-height: 1.1;
-    margin-bottom: 6px;
-  }
-  .pin-side-card .big.orange { color: #fb923c; }
-  .pin-side-card .big.pink   { color: #f472b6; }
-  .pin-side-card .big.red    { color: #ef4444; }
-  .pin-side-card .desc {
-    font-size: 12px;
-    color: #94a3b8;
-    line-height: 1.6;
-  }
-  .progress-lane + .progress-lane { margin-top: 14px; }
-  .progress-lane-name {
-    font-size: 13px;
+  .event-desc .hl {
+    color: var(--force-invest);
     font-weight: 700;
-    color: var(--text);
-    margin-bottom: 6px;
-    padding-left: 10px;
-    border-left: 3px solid var(--primary);
   }
-  .progress-item {
-    display: flex;
-    justify-content: space-between;
+  .col-goods .event-desc .hl { color: var(--force-goods); }
+  .col-content .event-desc .hl { color: var(--force-content); }
+  .col-ops .event-desc .hl { color: var(--force-ops); }
+
+  /* 状态徽章 */
+  .badge {
+    display: inline-flex;
     align-items: center;
-    gap: 12px;
-    padding: 8px 12px;
-    background: #f8fafc;
-    border-radius: 6px;
-    margin-bottom: 6px;
-    font-size: 12.5px;
-    color: var(--text);
-  }
-  .progress-item:last-child { margin-bottom: 0; }
-  .progress-metric {
-    margin-top: 4px;
-    font-size: 11.5px;
-    color: var(--text-muted);
-    letter-spacing: 0.2px;
-  }
-  .progress-metric b {
-    color: var(--primary);
-    font-weight: 700;
-  }
-  .status {
+    gap: 3px;
+    padding: 2px 8px;
+    border-radius: 10px;
     font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.3px;
+    line-height: 1.4;
+  }
+  .badge-h1 { background: #DCFCE7; color: #15803D; }
+  .badge-h2 { background: #FFEDD5; color: #C2410C; }
+  .badge-todo { background: #E2E8F0; color: #64748B; }
+  .badge-award {
+    background: #FEF3C7; color: #A16207;
+    padding: 2px 8px 2px 6px;
+  }
+  .badge-award::before {
+    content: '🏆';
+    font-size: 11px;
+  }
+
+  /* ============ 对齐组：商品力 + 内容力============ */
+  .align-group {
+    position: relative;
+    border: 2px dashed #C7BEA3;
+    border-radius: 14px;
+    padding: 20px 12px 12px;
+    background: linear-gradient(180deg, #FBF9F1 0%, #FDFBF5 100%);
+  }
+  .align-group::before {
+    content: '逻辑对齐 · 商品力（选什么品）↔ 内容力（怎么建信任）';
+    position: absolute;
+    top: -11px;
+    left: 20px;
+    background: #FDFBF5;
+    padding: 2px 12px;
+    font-size: 11px;
+    font-weight: 700;
+    color: #8B7355;
+    letter-spacing: 0.5px;
+    border-radius: 4px;
+  }
+
+  /* ============ H2 三件事高亮（金色描边 + 序号徽章） ============ */
+  .h2-highlight {
+    position: relative;
+    border: 2px solid #F59E0B !important;
+    box-shadow: 0 0 0 4px rgba(245, 158, 11, 0.12),0 4px 14px rgba(245, 158, 11, 0.15);
+    background: linear-gradient(180deg, #FFFBEB 0%, #FFFDF7 100%) !important;
+  }
+  .h2-highlight::after {
+    content: attr(data-h2-num);
+    position: absolute;
+    top: -12px; right: -10px;
+    width: 26px; height: 26px;
+    background: linear-gradient(135deg, #F59E0B 0%, #D97706 100%);
+    color: #fff;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 13px;
+    font-weight: 800;
+    box-shadow: 0 3px 8px rgba(217, 119, 6, 0.4);
+    z-index: 2;
+  }
+  /* 顶部 H2 三件事标签 */
+  .h2-banner {
+    margin: 8px 40px 0;
+    padding: 10px 16px;
+    background: linear-gradient(90deg, #FFFBEB 0%, #FEF3C7 50%, #FFFBEB 100%);
+    border: 1px solid #FBBF24;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 13px;
+    font-weight: 700;
+    color: #92400E;
+    letter-spacing: 0.5px;
+  }
+  .h2-banner .h2-banner-dot {
+    width: 8px; height: 8px; border-radius: 50%;
+    background: #F59E0B;
+    box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.2);
+  }
+  .align-inner {
+    display: grid;
+    grid-template-columns: 1.35fr 1fr;
+    gap: 12px;
+  }
+  .align-inner > .force-col {
+    background: var(--bg-card);
+  }
+
+  /* 内容力子卡（上下两卡） */
+  .content-sub-label {
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--force-content);
+    background: var(--force-content-bg);
     padding: 3px 8px;
     border-radius: 4px;
-    font-weight: 600;
-    white-space: nowrap;
+    letter-spacing: 0.3px;
+    display: inline-block;
+    margin-bottom: 4px;
   }
-  .status.todo    { background: #f1f5f9; color: #64748b; }
-  .status.doing   { background: #fef3c7; color: #b45309; }
-  .status.done    { background: #dcfce7; color: #15803d; }
+  .event.event-weak::after,
+  .event.event-strong::after {
+    content: '';
+    position: absolute;
+    top: 12px;
+    right: 10px;
+    padding: 2px 6px;
+    border-radius: 3px;
+    font-size: 10px;
+    font-weight: 700;
+  }
 
+  .event-multi-desc {
+    font-size: 12px;
+    color: var(--text-secondary);
+    line-height: 1.6;
+    margin-top: 4px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+  .event-multi-desc > div {
+    display: flex;
+    gap: 6px;
+    align-items: flex-start;
+  }
+  .event-multi-desc .mini-badge {
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+
+  /* ============ 页脚 ============ */
+  .page-footer {
+    background: #F8F6EE;
+    border-top: 1px solid var(--border);
+    padding: 14px 40px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 12px;
+    color: var(--text-muted);
+    letter-spacing: 0.5px;
+  }
+  .page-footer .foot-brand {
+    font-weight: 700;
+    color: var(--text-secondary);
+  }
+
+  /* ============ 小屏适配（预览用，导出时按1200 计算） ============ */
   @media (max-width: 900px) {
-    .formula {
-      grid-template-columns: 1fr;
-    }
-    .multiply { justify-content: center; padding: 4px 0; }
+    .main-grid { grid-template-columns: 1fr; }
+    .align-inner { grid-template-columns: 1fr; }
+    .formula-strip { flex-wrap: wrap; }
+    .diligence-strip .diligence-grid { grid-template-columns: 1fr 1fr !important; }
+    .goods-two-col { grid-template-columns: 1fr !important; }
+  }
+
+  /* ============ 商品力两步结构 ============ */
+  .goods-step-hint {
+    display: flex; align-items: center; gap: 8px;
+    padding: 8px 10px;
+    background: linear-gradient(90deg, #F0FDF4 0%, #F0FDF4 100%);
+    border: 1px dashed #86EFAC;
+    border-radius: 8px;
+    margin-bottom: 4px;
+    font-size: 11px;
+    font-weight: 700;
+  }
+  .goods-step-hint .step-chip {
+    padding: 2px 8px;
+    background: #FFFFFF;
+    color: var(--force-goods);
+    border-radius: 4px;
+    border: 1px solid #BBF7D0;
+    letter-spacing: 0.3px;
+  }
+  .goods-step-hint .step-arrow {
+    color: var(--force-goods);
+    font-size: 14px;
+    font-weight: 800;
+  }
+  .goods-two-col {
+    display: grid;
+    grid-template-columns: 1fr 1.15fr;
+    gap: 10px;
+    flex: 1;
+  }
+  .goods-two-col > .event.goods-insight {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+  }
+  .goods-sub-col {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  /* AI 洞察卡里的流程节点 */
+  .insight-flow {
+    margin-top: auto;
+    padding-top: 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .flow-node {
+    padding: 8px 10px;
+    border-radius: 6px;
+    font-size: 12px;
+    font-weight: 700;
+    text-align: center;
+    letter-spacing: 0.3px;
+    position: relative;
+  }
+  .flow-node::before {
+    content: '';
+    position: absolute;
+    left: -6px; top: 50%;
+    width: 6px; height: 2px;
+    background: currentColor;
+    opacity: 0.4;
+    transform: translateY(-50%);
+  }
+  .flow-node-weak {
+    background: #F0FDF4;
+    color: #15803D;
+    border: 1px solid #BBF7D0;
+  }
+  .flow-node-strong {
+    background: #FFFBEB;
+    color: #D97706;
+    border: 1px solid #FCD34D;
+  }
+
+  /* 弱/强标签 chip */
+  .tag-chips {
+    margin-top: 8px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+  }
+  .tag-chip {
+    padding: 3px 8px;
+    background: #FFFFFF;
+    border: 1px solid var(--force-goods);
+    color: var(--force-goods);
+    border-radius: 12px;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.2px;
+  }
+  .tag-chip-strong {
+    border-color: #D97706;
+    color: #D97706;
+    background: #FFFBEB;
+  }
+
+  /* ============ 底部勤奋度基建带（= 投放力） ============ */
+  .diligence-strip {
+    margin: 0 40px 24px;
+    padding: 20px 20px 18px;
+    background: linear-gradient(180deg, #FFF1F2 0%, #FFF8F9 100%);
+    border: 1px solid #FBCFE0;
+    border-radius: 14px;
+    position: relative;
+  }
+  .diligence-strip::before {
+    content: '基建·勤奋度（= 投放力）｜上半年基建已打好，撑起 H2 三件事';
+    position: absolute;
+    top: -11px;
+    left: 20px;
+    background: #FFF1F2;
+    padding: 2px 12px;
+    font-size: 11px;
+    font-weight: 800;
+    color: var(--force-diligence);
+    letter-spacing: 0.5px;
+    border-radius: 4px;
+    border: 1px solid #FBCFE0;
+  }
+  .diligence-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 12px;
+  }
+  .diligence-head .dh-title {
+    font-size: 15px;
+    font-weight: 800;
+    color: var(--force-diligence);
+    letter-spacing: 0.5px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .diligence-head .dh-title::before {
+    content: '';
+    width: 4px; height: 16px;
+    background: var(--force-diligence);
+    border-radius: 2px;
+  }
+  .diligence-head .dh-note {
+    font-size: 12px;
+    color: #9F1239;
+    font-weight: 600;
+  }
+  .diligence-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+  }
+  .d-card {
+    background: #FFFFFF;
+    border: 1px solid #FBCFE0;
+    border-radius: 8px;
+    padding: 10px 12px 12px 14px;
+    position: relative;
+    padding-left: 18px;
+  }
+  .d-card::before {
+    content: '';
+    position: absolute;
+    left: 6px; top: 10px; bottom: 10px;
+    width: 3px;
+    border-radius: 2px;
+    background: var(--force-diligence);
+  }
+  .d-card .d-badges {
+    display: flex; gap: 4px; flex-wrap: wrap;
+    margin-bottom: 6px;
+  }
+  .d-card .d-title {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--text-primary);
+    line-height: 1.4;
+    margin-bottom: 4px;
+  }
+  .d-card .d-desc {
+    font-size: 11.5px;
+    color: var(--text-secondary);
+    line-height: 1.55;
+  }
+  .d-card .d-desc .hl {
+    color: var(--force-diligence);
+    font-weight: 700;
   }
 </style>
 </head>
 <body>
-<div class="wrap">
-  <div class="title">食品 H2 规划</div>
 
-  <div class="formula" id="sec-ecpm">
-    <svg class="prob-link" id="probLink">
-      <defs>
-        <marker id="probArrow" viewBox="0 0 10 10" refX="9" refY="5"
-                markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-          <path d="M 0 0 L 10 5 L 0 10 z" fill="#c2410c"/>
-        </marker>
-        <marker id="goodsArrow" viewBox="0 0 10 10" refX="9" refY="5"
-                markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-          <path d="M 0 0 L 10 5 L 0 10 z" fill="#2563eb"/>
-        </marker>
-      </defs>
-    </svg>
+<!-- ============ 主题切换器 ============ -->
+<div id="theme-switcher" aria-label="主题切换" contenteditable="false">
+  <button data-theme="blue" title="深蓝专业" style="background:#1E40AF" class="active"></button>
+  <button data-theme="brown" title="棕金品质" style="background:#8B6914"></button>
+  <button data-theme="green" title="墨绿生态" style="background:#166534"></button>
+  <button data-theme="red" title="中国红" style="background:#DC2626"></button>
+  <button data-theme="purple" title="科技紫" style="background:#7C3AED"></button>
+</div>
 
-    <!-- 商品力 · 增加供给（与公式中的商品力色块对齐） -->
-    <div class="col goods-col">
-      <div class="roles">
-        <div class="role-card stage">
-          <div class="role-head"><span>商品力 · 增加供给</span></div>
-          <div class="role-body">
-            <div class="lane stage-lane done">
-              <span class="stage-tag done">H1 已完成</span>
-              <div class="lane-items">
-                <div><b>AI 选品持续迭代</b>：模型不断迭代，带动商品引入规模提升</div>
+<!-- ============ 编辑提示条============ -->
+
+
+<!-- ============ 截图目标 ============ -->
+<div class="snapshot" contenteditable="true" spellcheck="false">
+
+  <!-- 顶部 Brand Bar -->
+  <div class="brand-bar">
+    <div class="brand-tag" contenteditable="false">向老板汇报 · 2026 H2</div>
+    <h1>食品饮料行业 2026 半年总结与 H2 规划</h1>
+    <div class="brand-meta">FOOD &amp; BEVERAGE INDUSTRY · 半年复盘 · 下半年规划</div>
+  </div>
+
+  <!-- 公式条 -->
+  <div class="formula-strip">
+    <span class="f-label">业绩</span>
+    <span class="f-eq">=</span>
+    <span class="f-chip f-diligence">勤奋度</span>
+    <span class="f-mult">×</span>
+    <span class="f-paren">(</span>
+    <span class="f-group">
+      <span class="f-chip f-goods">商品力</span>
+      <span class="f-mult">×</span>
+      <span class="f-chip f-content">内容力</span>
+      <span class="f-mult">×</span>
+      <span class="f-chip f-ops">经营力</span>
+    </span>
+    <span class="f-paren">)</span>
+  </div>
+
+  <!-- H2 三件事导览横幅 -->
+  <div class="h2-banner" contenteditable="false">
+    <span class="h2-banner-dot"></span>
+    <span>H2 重点回答三件事：① 商品力·强功效运营&nbsp;&nbsp;② 内容力·信任力打造&nbsp;&nbsp;③ 经营力·公私域联动</span>
+  </div>
+
+  <!-- ============ 主体两区块 ============ -->
+  <div class="main-grid">
+
+    <!--左：商品力 + 内容力 对齐组 -->
+    <div class="align-group">
+      <div class="align-inner">
+
+        <!-- 商品力：两步骤结构 · 左纵向 AI 洞察 + 右上下 关键营销标签识别与扶持 -->
+        <section class="force-col col-goods">
+          <div class="force-header">
+            <span class="fh-title">商品力</span>
+            <span class="fh-badge">GOODS</span>
+          </div>
+          <div class="force-body">
+
+            <!-- 两步走小提示 -->
+            <div class="goods-step-hint">
+              <span class="step-chip">第一步 · AI 洞察</span>
+              <span class="step-arrow">→</span>
+              <span class="step-chip">第二步 · 分类型运营</span>
+            </div>
+
+            <!-- 内部两列：左 AI 洞察（纵向宽卡）+右 分类型运营（上下 2 卡） -->
+            <div class="goods-two-col">
+
+              <!-- 左：AI 洞察（纵向） -->
+              <div class="event goods-insight">
+                <div class="event-header">
+                  <span class="badge badge-h1">H1 已完成</span>
+                </div>
+                <div class="event-title">AI 洞察选品</div>
+                <div class="event-desc">
+                  基于 AI 完成食品饮料<span class="hl">全赛道趋势洞察</span>，将商品共性归为两类：<br>
+                  <b style="color:var(--force-goods)">弱功效 · 强功效</b>，为分类型运营提供依据，并<span class="hl">持续增加商品供给</span>。
+                </div>
+                <div class="insight-flow">
+                  <div class="flow-node flow-node-weak">弱功效共性</div>
+                  <div class="flow-node flow-node-strong">强功效共性</div>
+                </div>
+              </div>
+
+              <!-- 右：关键营销标签识别与扶持（上下 2 卡） -->
+              <div class="goods-sub-col">
+
+                <!-- 上：弱功效标签（H1 已完成） -->
+                <div class="event event-weak-tag">
+                  <span class="content-sub-label" style="color:var(--force-goods); background:var(--force-goods-bg)">弱功效品｜关键营销标签扶持</span>
+                  <div class="event-multi-desc" style="margin-top:6px">
+                    <div>
+                      <span class="badge badge-h1 mini-badge">H1 已完成</span>
+                      <span>联合中台完成弱功效标签引入+ 基础扶持能力。</span>
+                    </div>
+                  </div>
+                  <div class="tag-chips">
+                    <span class="tag-chip">应季</span>
+                    <span class="tag-chip">大促</span>
+                    <span class="tag-chip">地理标</span>
+                    <span class="tag-chip">老字号</span>
+                    <span class="tag-chip">明星同款</span>
+                  </div>
+                </div>
+
+                <!-- 下：强功效标签（H2 三件事①） -->
+                <div class="event event-strong-tag h2-highlight" data-h2-num="1">
+                  <span class="content-sub-label" style="color:#D97706; background:#FFFBEB">强功效品｜痛点 × 功效 标签体系</span>
+                  <div class="event-multi-desc" style="margin-top:6px">
+                    <div>
+                      <span class="badge badge-h2 mini-badge">H2 重点</span>
+                      <span>在强功效赛道持续发力，构建<span class="hl">「痛点 × 功效」</span>标签体系并与中台协同扶持。</span>
+                    </div>
+                  </div>
+                  <div class="tag-chips tag-chips-strong">
+                    <span class="tag-chip tag-chip-strong">痛点识别</span>
+                    <span class="tag-chip tag-chip-strong">功效映射</span>
+                    <span class="tag-chip tag-chip-strong">27 条功效落地</span>
+                  </div>
+                </div>
+
+              </div>
+
+            </div>
+
+          </div>
+        </section>
+
+        <!-- 内容力 -->
+        <section class="force-col col-content">
+          <div class="force-header">
+            <span class="fh-title">内容力</span>
+            <span class="fh-badge">CONTENT</span>
+          </div>
+          <div class="force-body">
+
+            <div class="event h2-highlight" data-h2-num="2">
+              <div class="event-header">
+                <span class="badge badge-h2">H2 重点</span>
+              </div>
+              <div class="event-title">持续深化<span style="color:#D97706">信任力</span>打造</div>
+              <div class="event-desc">
+                无论预包装、茶酒生鲜还是健康保健，H2 内容力回答的是<span class="hl">同一件事——内容信任的建立</span>。分两条路径落地 ↓
               </div>
             </div>
-          </div>
-        </div>
-      </div>
-    </div>
 
-    <!-- 主公式横幅：客户收入 = 概率 × （商品力 × 内容力 × 经营力 × 品牌力） -->
-    <div class="master-formula">
-      <span class="mf-label">客户收入</span>
-      <span class="mf-eq">=</span>
-      <a href="#sec-prob" class="mf-term mf-prob" id="mfProb">
-        <span class="mf-term-name">概率</span>
-        <span class="mf-term-sub">勤奋度博取</span>
-      </a>
-      <span class="mf-times">×</span>
-      <div class="mf-group">
-        <span class="mf-paren">(</span>
-        <a href="#sec-ecpm" class="mf-term mf-goods" id="mfGoods">
-          <span class="mf-term-name">商品力</span>
-          <span class="mf-term-sub">用户痛点 · 商品呈现 · 信任力 · 交易机制</span>
-        </a>
-        <span class="mf-times">×</span>
-        <a href="#sec-ecpm" class="mf-term mf-content">
-          <span class="mf-term-name">内容力</span>
-          <span class="mf-term-sub">广告创意 · 经营内容力</span>
-        </a>
-        <span class="mf-times">×</span>
-        <a href="#sec-ecpm" class="mf-term mf-ops">
-          <span class="mf-term-name">经营力</span>
-          <span class="mf-term-sub">四力诊断</span>
-        </a>
-        <span class="mf-times">×</span>
-        <a href="#sec-ecpm" class="mf-term mf-brand">
-          <span class="mf-term-name">品牌力</span>
-          <span class="mf-term-sub">种草 · 心智</span>
-        </a>
-        <span class="mf-paren">)</span>
-      </div>
-    </div>
-
-    <!-- 食品饮料客户勤奋度检查 横跨色块（覆盖 CTR/CVR/BID 下方） -->
-    <div class="diligence-bar" id="sec-prob">
-      <div class="diligence-title">食品饮料客户勤奋度</div>
-    </div>
-
-    <!-- 检查下方两个并排色块 -->
-    <div class="diligence-actions">
-      <div class="diligence-col">
-        <div class="diligence-chip pin-chip" id="pin-chip">
-          <div class="pin-head">卷基建搏概率<span class="pin-more">食品饮料基建指标参考 ›</span></div>
-          <div class="pin-title">卷勤奋 · 卷基建</div>
-          <div class="pin-desc">广告系统是<b>海选机制</b> —— 你投出的每个账户/广告/素材，都是一次"摇号"。</div>
-          <div class="pin-highlight">参与的子弹越多，跑出爆款的概率越高。</div>
-          <div class="pin-label">参考核心指标</div>
-          <div class="pin-tags">
-            <span>账户数</span>
-            <span>项目/广告数</span>
-            <span>素材数</span>
-            <span>日预算</span>
-          </div>
-        </div>
-      </div>
-      <div class="diligence-col">
-        <div class="diligence-chip tool-chip">
-          <div class="pin-head">工具赋能基建质量</div>
-          <div class="pin-title">卷智能投放 · 工具平权</div>
-          <div class="pin-highlight">通过工具提升基建质量。</div>
-          <div class="pin-label">核心动作</div>
-          <div class="pin-tags">
-            <span>全域通反向双开</span>
-            <span>ADQ 智投</span>
-            <span>全店托管</span>
-            <span>短直双开</span>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <!-- 商品力 · 用户痛点（与勤奋度齐平） -->
-    <div class="pain-col" id="painCol">
-      <div class="role-card stage">
-        <div class="role-head"><span>商品力 · 用户痛点</span></div>
-        <div class="role-body">
-          <div class="lane stage-lane done">
-            <span class="stage-tag done">H1 已完成</span>
-            <div class="lane-items">
-              <div><b>行业化商品标签</b>：持续推进标签引入，推动腾飞作用于商品层面</div>
-              <div><b>需求强化</b>：通过应季品 / 造节，为弱功效类商品强化用户需求</div>
+            <div class="event event-weak">
+              <span class="content-sub-label">路径 A · 标品低门槛｜平台官方背书</span><div class="event-multi-desc">
+                <div>
+                  <span class="badge badge-h1 mini-badge">H1 已完成</span>
+                  <span>通过<span class="hl">"造节"</span>（清凉节/ 中秋节等）撬动商家大场经营</span>
+                </div>
+                <div>
+                  <span class="badge badge-h2 mini-badge">H2 深化</span>
+                  <span>深化<span class="hl">「寻味中国」溯源</span> + 官方造节，联动 koc/kol产出 原生内容，提升信任度</span>
+                </div>
+              </div>
             </div>
-          </div>
-          <div class="lane stage-lane todo">
-            <span class="stage-tag todo">H2 重点</span>
-            <div class="lane-items">
-              <div><b>强功效赛道</b>：刻画「功效 / 痛点 → 商品特征」，把特征沉淀为可用于选品、投放与审核的标签</div>
+
+            <div class="event event-strong">
+              <span class="content-sub-label">路径 B · 非标高门槛｜优质资质引入</span><div class="event-multi-desc">
+                <div>
+                  <span class="badge badge-h1 mini-badge">H1 已完成</span>
+                  <span><span style="white-space: pre">通过信任力升级完成商家经营</span><span style="white-space: pre; HarmonyOS Sans SC&quot; , &quot; PingFang SC&quot; , &quot; Hiragino Sans GB&quot; , &quot; Microsoft YaHei&quot; , sans-serif">转型，打造行业标杆案例</span></span>
+                </div>
+                <div>
+                  <span class="badge badge-h2 mini-badge">H2 深化</span>
+                  <span><span style="white-space: pre">强化人证与物证升级信任力，提</span><span style="white-space: pre; HarmonyOS Sans SC&quot; , &quot; PingFang SC&quot; , &quot; Hiragino Sans GB&quot; , &quot; Microsoft YaHei&quot; , sans-serif">升内容质量、降低决策门槛和协</span><span style="HarmonyOS Sans SC&quot; , &quot; PingFang SC&quot; , &quot; Hiragino Sans GB&quot; , &quot; Microsoft YaHei&quot; , sans-serif; white-space: pre">助商家升级转型</span></span>
+                </div>
+              </div>
             </div>
+
           </div>
-          <div class="stage-foot">
-            <b>演进主线：</b>H1 以标签基建 + 节点需求牵引解决"弱功效品卖什么"；H2 转向强功效品，把痛点与商品特征精准对齐。
-          </div>
-        </div>
+        </section>
+
       </div>
+    </div>
+
+    <!-- 右：经营力 -->
+    <section class="force-col col-ops">
+      <div class="force-header">
+        <span class="fh-title">经营力</span>
+        <span class="fh-badge">OPERATE</span>
+      </div>
+      <div class="force-body">
+
+        <div class="event">
+          <div class="event-header">
+            <span class="badge badge-h1">H1 已完成</span>
+          </div>
+          <div class="event-title">跑通部分行业标杆案例</div>
+          <div class="event-desc">完成<span class="hl">经营诊断方法论</span>在标杆客户上的落地验证，联动<span style="background-color: rgb(255, 255, 255); color: rgb(234, 88, 12); font-weight: 700; HarmonyOS Sans SC&quot; , &quot; PingFang SC&quot; , &quot; Hiragino Sans GB&quot; , &quot; Microsoft YaHei&quot; , sans-serif">经营平台工具</span><span style="HarmonyOS Sans SC&quot; , &quot; PingFang SC&quot; , &quot; Hiragino Sans GB&quot; , &quot; Microsoft YaHei&quot; , sans-serif">完成全域数据的引入和产品能力建设</span></div>
+        </div>
+
+        <div class="event h2-highlight" data-h2-num="3">
+          <div class="event-header">
+            <span class="badge badge-h2">H2 重点</span>
+          </div>
+          <div class="event-title">提升经营效率 · 做好<span style="color:#D97706">公私域联动</span></div>
+          <div class="event-desc">联动<span class="hl">营销云产品</span>交付商家私域经营工具，通过赋能私域经营和全域数据反哺撬动广告预算提收；同时配合<span style="color: rgb(234, 88, 12); font-weight: 700; background-color: initial; HarmonyOS Sans SC&quot; , &quot; PingFang SC&quot; , &quot; Hiragino Sans GB&quot; , &quot; Microsoft YaHei&quot; , sans-serif">经营平台工具</span><span style="background-color: initial; HarmonyOS Sans SC&quot; , &quot; PingFang SC&quot; , &quot; Hiragino Sans GB&quot; , &quot; Microsoft YaHei&quot; , sans-serif">将全域据转化为</span><span class="hl" style="background-color: initial; HarmonyOS Sans SC&quot; , &quot; PingFang SC&quot; , &quot; Hiragino Sans GB&quot; , &quot; Microsoft YaHei&quot; , sans-serif">公司级联动能力</span><span style="background-color: initial; HarmonyOS Sans SC&quot; , &quot; PingFang SC&quot; , &quot; Hiragino Sans GB&quot; , &quot; Microsoft YaHei&quot; , sans-serif">，向客户提供一整套完善的经营诊断服务</span></div>
+        </div>
+
+      </div>
+    </section>
+
+  </div>
+
+  <!-- ============ 底部：勤奋度基建带（= 投放力，上半年基建已打好） ============ -->
+  <div class="diligence-strip">
+    <div class="diligence-head">
+      <span class="dh-title">勤奋度｜= 投放力｜上半年基建已完成 ✓</span>
+      <span class="dh-note">4 项基建 ·撑起 H2 商品力 × 内容力 × 经营力</span>
+    </div>
+    <div class="diligence-grid">
+
+      <div class="d-card">
+        <div class="d-badges">
+          <span class="badge badge-h1">H1 已完成</span>
+        </div>
+        <div class="d-title">推进 ADQ 全店托管高效测新品能力场景建设</div>
+        <div class="d-desc">提升<span class="hl">商品投放效率</span>，加速新品跑通冷启动。</div>
+      </div>
+
+      <div class="d-card">
+        <div class="d-badges">
+          <span class="badge badge-h1">H1 已完成</span>
+        </div>
+        <div class="d-title">建设 ADATA 勤奋度诊断工具</div>
+        <div class="d-desc">量化运营勤奋度，提升<span class="hl">优化效率</span>。</div>
+      </div>
+
+      <div class="d-card">
+        <div class="d-badges">
+          <span class="badge badge-h1">H1 已完成</span>
+        </div>
+        <div class="d-title">ADATA 市集 Skill 沉淀</div>
+        <div class="d-desc">围绕投放力沉淀「客户诊断/复盘、日/周/月报、消耗异动分析」等 Skill 上架 ADATA 市集，<span class="hl">安装量超250 次</span>。</div>
+      </div>
+
+      <div class="d-card">
+        <div class="d-badges">
+          <span class="badge badge-h1">H1 已完成</span>
+          <span class="badge badge-award">公司级奖项</span>
+        </div>
+        <div class="d-title">打造「运营 × AI 协作操作系统」</div>
+        <div class="d-desc"><span class="hl">获公司级项目奖项</span>，形成可复用的运营 AI 协作范式。</div>
+      </div>
+
     </div>
   </div>
 
-  <div class="info">💡 点击任一色块跳转到对应详情页（链接待你提供）</div>
+  <!-- 页脚 -->
+  <footer class="page-footer">
+    <span class="foot-brand">腾讯广告 · 食品饮料行业组 · 2026</span>
+    <span>H1 复盘 &amp; H2 规划 · 内部汇报</span>
+  </footer>
+
 </div>
 
-<!-- 拼概率 · L1 基建对照表 浮层 -->
-<div class="modal-mask" id="pin-modal">
-  <div class="modal modal-dark">
-    <div class="modal-header">
-      <div class="modal-title">模块一 · L1 基建</div>
-      <button class="modal-close" data-close="pin-modal">×</button>
-    </div>
-    <div class="pin-modal-body">
-      <div class="pin-modal-top">
-        <div class="pin-modal-tag">01　模块一 · L1 执行卡</div>
-        <div class="pin-modal-h1">L1 基建拉升对照表 · <span class="accent">食饮行业 BI 中位数</span></div>
-        <div class="pin-modal-lead">这是<b>"拼概率"</b>环节的入场券 —— 把当前消耗水位对应到尾/腰/头三档，5 项基建数字逐一对标。统计口径：<b>4 周去重 · 新口径</b>。</div>
-      </div>
-      <div class="pin-modal-grid">
-        <div>
-          <div class="pin-table-wrap">
-            <div class="pin-table-head">
-              <div class="t">📊 食饮行业基建中位数 · 按消耗规模分层</div>
-              <div class="s">样本 14,206 家 · 过去 4 周</div>
-            </div>
-            <table class="pin-table">
-              <thead>
-                <tr>
-                  <th>指标</th>
-                  <th class="col-tail">尾部客户<span class="sub">（0~3K）</span></th>
-                  <th class="col-mid">腰部客户<span class="sub">（3K~5W）</span></th>
-                  <th class="col-head">头部客户<span class="sub">（≥5W）</span></th>
-                  <th class="col-jump">尾→腰 跃迁</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr>
-                  <td>账户数 <span style="color:#64748b">4周去重</span></td>
-                  <td class="col-tail">1.0</td>
-                  <td class="col-mid">4.0</td>
-                  <td class="col-head">20.5</td>
-                  <td class="col-jump">×4.0</td>
-                </tr>
-                <tr>
-                  <td>项目/广告数 <span style="color:#64748b">有消耗 · 4周去重</span></td>
-                  <td class="col-tail">3.0</td>
-                  <td class="col-mid">43.5</td>
-                  <td class="col-head">278.5</td>
-                  <td class="col-jump">×14.5</td>
-                </tr>
-                <tr>
-                  <td>素材数 <span style="color:#64748b">实际使用 · 4周去重</span></td>
-                  <td class="col-tail">20.0</td>
-                  <td class="col-mid">536.0</td>
-                  <td class="col-head">2,045.0</td>
-                  <td class="col-jump">×26.8</td>
-                </tr>
-                <tr>
-                  <td>账户可用日预算 <span style="color:#64748b">万元</span></td>
-                  <td class="col-tail">0.07</td>
-                  <td class="col-mid">4.92</td>
-                  <td class="col-head">32.78</td>
-                  <td class="col-jump">×73.0</td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
-          <div class="pin-warn">
-            ⚠️ <b>如何使用本表：</b>把你当前日均消耗对照到"尾/腰/头"列 → 4 项指标逐一比对。任一项明显落在尾部数值，说明<span class="em">对应维度的"子弹"没准备够</span>，必须先补齐再谈优化 —— <b>这是后面所有四力打法的前提。</b>
-          </div>
-        </div>
-        <div class="pin-side">
-          <div class="pin-side-card">
-            <div class="label">尾→腰最大鸿沟</div>
-            <div class="big orange">×73</div>
-            <div class="desc">日预算需要跃迁 73 倍 —— 这是最大短板</div>
-          </div>
-          <div class="pin-side-card">
-            <div class="label">素材数跃迁</div>
-            <div class="big pink">×27</div>
-            <div class="desc">尾部 20 条 → 腰部 536 条，创意是燃料</div>
-          </div>
-          <div class="pin-side-card">
-            <div class="label">尾部客户占比</div>
-            <div class="big red">93%</div>
-            <div class="desc">这是你大概率所在的客户基本盘</div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-</div>
+<!-- ============ 导出按钮 ============ -->
+<button id="export-btn" type="button">📸 导出 4K 图片</button>
+<button id="save-btn" type="button">💾 另存为 HTML</button>
 
 <script>
-  // 指标色块跳转链接（填好 URL 即生效）
-  const LINKS = { bid: "", ctr: "", cvr: "" };
-  document.querySelectorAll('.block').forEach(b => {
-    const key = b.dataset.key;
-    const url = LINKS[key];
-    if (url) { b.href = url; b.target = "_blank"; }
-    else {
-      b.addEventListener('click', e => {
-        e.preventDefault();
-        alert('「' + b.querySelector('.name').textContent + '」链接尚未配置');
+// === 1. 主题切换 ===
+(function initThemeSwitcher() {
+  const switcher = document.getElementById('theme-switcher');
+  if (!switcher) return;
+  const buttons = switcher.querySelectorAll('button');
+  const html = document.documentElement;
+  function setActive(theme) {
+    html.setAttribute('data-theme', theme);
+    buttons.forEach(b => b.classList.toggle('active', b.dataset.theme === theme));
+  }
+  buttons.forEach(btn => btn.addEventListener('click', (e) => {
+    e.stopPropagation();
+    setActive(btn.dataset.theme);
+  }));
+  setActive(html.getAttribute('data-theme') || 'blue');
+})();
+
+// === 1.5 编辑提示条：几秒后自动淡出 ===
+(function initEditHint() {
+  const hint = document.getElementById('edit-hint');
+  if (!hint) return;
+  setTimeout(() => hint.classList.add('fade-out'), 4000);
+})();
+
+// === 1.6 另存为 HTML（保存当前编辑后的内容为新文件）===
+(function initSaveAs() {
+  const btn = document.getElementById('save-btn');
+  if (!btn) return;
+
+  btn.addEventListener('click', () => {
+    btn.disabled = true;
+    const oldText = btn.textContent;
+    btn.textContent = '⏳ 生成中...';
+
+    try {
+      // 克隆当前完整文档，避免影响正在编辑的页面
+      const docClone = document.documentElement.cloneNode(true);
+
+      // 移除克隆体里的提示条 / 按钮工具（保存下来的文件不需要再显示提示）
+      ['#edit-hint'].forEach(sel => {
+        const el = docClone.querySelector(sel);
+        if (el) el.remove();
       });
+      // 保持另存为、导出按钮的可用状态（去掉可能残留的 disabled/loading 文案）
+      const clonedSaveBtn = docClone.querySelector('#save-btn');
+      if (clonedSaveBtn) { clonedSaveBtn.disabled = false; clonedSaveBtn.textContent = '💾 另存为 HTML'; }
+      const clonedExportBtn = docClone.querySelector('#export-btn');
+      if (clonedExportBtn) { clonedExportBtn.disabled = false; clonedExportBtn.textContent = '📸 导出 4K 图片'; }
+
+      const htmlStr = '<!DOCTYPE html>\n' + docClone.outerHTML;
+      const blob = new Blob([htmlStr], { type: 'text/html;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+
+      const ts = new Date().toISOString().slice(0, 16).replace(/[T:]/g, '-');
+      const link = document.createElement('a');
+      link.href = url;
+      link.download = `食品饮料H2汇报-已编辑-${ts}.html`;
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+      setTimeout(() => URL.revokeObjectURL(url), 3000);
+    } catch (err) {
+      alert('保存失败：' + err.message);
+      console.error(err);
+    } finally {
+      btn.disabled = false;
+      btn.textContent = oldText;
     }
   });
+})();
 
-  // 通用浮层：.clickable[data-modal] 触发；所有 .modal-close[data-close] 关闭
-  const openModal = id => document.getElementById(id)?.classList.add('show');
-  const closeModal = id => document.getElementById(id)?.classList.remove('show');
+// === 2. 截图导出 ===
+(function initExport() {
+  const btn = document.getElementById('export-btn');
+  if (!btn) return;
 
-  document.getElementById('pin-chip')?.addEventListener('click', () => openModal('pin-modal'));
+  const CDN_URLS = [
+    'https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js',
+    'https://unpkg.com/html2canvas@1.4.1/dist/html2canvas.min.js',
+    'https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js'
+  ];
 
-  document.querySelectorAll('.modal-close').forEach(btn => {
-    btn.addEventListener('click', () => closeModal(btn.dataset.close));
-  });
-  document.querySelectorAll('.modal-mask').forEach(m => {
-    m.addEventListener('click', e => { if (e.target === m) m.classList.remove('show'); });
-  });
-  document.addEventListener('keydown', e => {
-    if (e.key === 'Escape') {
-      document.querySelectorAll('.modal-mask.show').forEach(m => m.classList.remove('show'));
+  function loadScript(url) {
+    return new Promise((resolve, reject) => {
+      const s = document.createElement('script');
+      s.src = url; s.onload = resolve; s.onerror = reject;
+      document.head.appendChild(s);
+    });
+  }
+  async function loadH2C() {
+    if (window.html2canvas) return window.html2canvas;
+    for (const url of CDN_URLS) {
+      try { await loadScript(url); if (window.html2canvas) return window.html2canvas; }
+      catch (e) { /* try next */ }
     }
-  });
-
-  // ===== 概率 → 食品饮料客户勤奋度：连线+ 「H1已完成」标注 =====
-  function drawProbLink() {
-    const svg = document.getElementById('probLink');
-    const host = document.querySelector('.formula');
-    if (!svg || !host) return;
-
-    svg.setAttribute('width', host.offsetWidth);
-    svg.setAttribute('height', host.offsetHeight);
-    svg.querySelectorAll('.prob-line').forEach(el => el.remove());
-
-    const hb = host.getBoundingClientRect();
-    const rect = el => {
-      const r = el.getBoundingClientRect();
-      return {
-        t: r.top - hb.top,
-        b: r.bottom - hb.top,
-        cx: r.left + r.width / 2 - hb.left
-      };
-    };
-
-    link('mfProb', 'sec-prob', '#c2410c', 'probArrow', 'H1 已完成');
-    link('mfGoods', 'painCol', '#2563eb', 'goodsArrow', '');
-
-    function link(fromId, toId, color, marker, label) {
-      const a = document.getElementById(fromId);
-      const b = document.getElementById(toId);
-      if (!a || !b) return;
-      const s = rect(a), e = rect(b);
-    const x1 = s.cx, y1 = s.b + 2;
-    const x2 = e.cx, y2 = e.t - 3;
-    const midY = (y1 + y2) / 2;
-    const r = 8;
-    const dir = x2 > x1 ? 1 : -1;
-
-    let d;
-    if (Math.abs(x2 - x1) < 2* r) {
-      d = `M ${x1} ${y1} L ${x1} ${y2}`;
-    } else {
-      d = `M ${x1} ${y1} L ${x1} ${midY - r}` +
-          ` Q ${x1} ${midY}, ${x1 + r * dir} ${midY}` +
-          ` L ${x2 - r * dir} ${midY}` +
-          ` Q ${x2} ${midY}, ${x2} ${midY + r}` +
-          ` L ${x2} ${y2}`;
-    }
-
-    const ns = 'http://www.w3.org/2000/svg';
-    const p = document.createElementNS(ns, 'path');
-    p.setAttribute('class', 'prob-line');
-    p.setAttribute('d', d);
-    p.setAttribute('fill', 'none');
-    p.setAttribute('stroke', color);
-    p.setAttribute('stroke-width', '2.5');
-    p.setAttribute('stroke-linecap', 'round');
-    p.setAttribute('marker-end', 'url(#' + marker + ')');
-    svg.appendChild(p);
-
-    if (!label) return;
-    const t = document.createElementNS(ns, 'text');
-    t.setAttribute('class', 'prob-line');
-    t.setAttribute('x', (x1 + x2) / 2);
-    t.setAttribute('y', midY - 7);
-    t.setAttribute('text-anchor', 'middle');
-    t.setAttribute('font-size', '13');
-    t.setAttribute('font-weight', '700');
-    t.setAttribute('fill', color);
-    t.setAttribute('stroke', '#f8fafc');
-    t.setAttribute('stroke-width', '4');
-    t.setAttribute('paint-order', 'stroke');
-    t.textContent = label;
-    svg.appendChild(t);
-    }
+    throw new Error('html2canvas 加载失败，请检查网络');
   }
 
-  window.addEventListener('load', drawProbLink);
-  window.addEventListener('resize', drawProbLink);
-  drawProbLink();
+  btn.addEventListener('click', async () => {
+    const target = document.querySelector('.snapshot');
+    if (!target) { alert('未找到 .snapshot 容器'); return; }
+
+    btn.disabled = true;
+    const oldText = btn.textContent;
+    btn.textContent = '⏳ 生成中...';
+
+    const toolbars = document.querySelectorAll('#theme-switcher, #export-btn');
+    toolbars.forEach(el => el.style.visibility = 'hidden');
+
+    try {
+      const html2canvas = await loadH2C();
+      // 3840×2160 目标：容器约1200 宽 → scale ≈ 3.2
+      const canvas = await html2canvas(target, {
+        scale: 3.2,
+        useCORS: true,
+        backgroundColor: '#FFFFFF',
+        logging: false,
+        windowWidth: target.scrollWidth,
+        windowHeight: target.scrollHeight
+      });
+      const link = document.createElement('a');
+      const ts = new Date().toISOString().slice(0, 16).replace(/[T:]/g, '-');
+      link.download = `食品饮料H2汇报-${ts}.png`;
+      link.href = canvas.toDataURL('image/png');
+      link.click();
+    } catch (err) {
+      alert('导出失败：' + err.message);
+      console.error(err);
+    } finally {
+      toolbars.forEach(el => el.style.visibility = '');
+      btn.disabled = false;
+      btn.textContent = oldText;
+    }
+  });
+})();
 </script>
-</body>
-</html>
+
+
+
+</body></html>
