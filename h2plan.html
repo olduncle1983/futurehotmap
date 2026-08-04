@@ -466,6 +466,30 @@
     display: inline-block;
     margin-bottom: 4px;
   }
+  /* 人证 / 物证 明细 */
+  .proof-list {
+    margin-top: 8px;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+  }
+  .proof-row {
+    display: flex;
+    align-items: flex-start;
+    gap: 6px;
+    font-size: 11px;
+    line-height: 1.55;
+  }
+  .proof-key {
+    flex-shrink: 0;
+    font-weight: 700;
+    color: var(--force-content);
+    background: var(--force-content-bg);
+    border: 1px solid #DDD6FE;
+    border-radius: 4px;
+    padding: 1px 7px;
+  }
+  .proof-val { color: var(--text-secondary); }
   .event.event-weak::after,
   .event.event-strong::after {
     content: '';
@@ -868,14 +892,24 @@
             </div>
 
             <div class="event event-strong">
-              <span class="content-sub-label">路径 B · 非标高门槛｜优质资质引入</span><div class="event-multi-desc">
+              <span class="content-sub-label">高决策门槛品类</span><div class="event-multi-desc">
                 <div>
                   <span class="badge badge-h1 mini-badge">H1 已完成</span>
-                  <span><span style="white-space: pre">通过信任力升级完成商家经营</span><span style="white-space: pre">转型，打造行业标杆案例</span></span>
+                  <span>通过强化<span class="hl">人设 / 官媒合作 / 权威背书</span>等方式完成商家生意转型，打造行业标杆</span>
                 </div>
                 <div>
-                  <span class="badge badge-h2 mini-badge">H2 深化</span>
-                  <span><span style="white-space: pre">强化人证与物证升级信任力，提</span><span style="white-space: pre">升内容质量、降低决策门槛和协</span><span style="white-space: pre">助商家升级转型</span></span>
+                  <span class="badge badge-h2 mini-badge">H2 重点</span>
+                  <span>引入<span class="hl">「人证」与「物证」</span>的信任元素，全面提升信任力</span>
+                </div>
+              </div>
+              <div class="proof-list">
+                <div class="proof-row">
+                  <span class="proof-key">人证</span>
+                  <span class="proof-val">权威专家 / 主持人 / 明星 / 运动员 / 营养师 / 大达人</span>
+                </div>
+                <div class="proof-row">
+                  <span class="proof-key">物证</span>
+                  <span class="proof-val">大学 / 中医院 / 研究机构 / 专利 / 原料 / 原产地背书 / 老字号</span>
                 </div>
               </div>
             </div>
