@@ -500,6 +500,14 @@
     text-align: center;
   }
 
+  /* 商品力 · 用户痛点（与勤奋度同排，位于商品力色块下方） */
+  .pain-col {
+    grid-column: 2 / 3;
+    grid-row: 3 / 5;
+    align-self: start;
+    margin-top: 30px;
+  }
+
   /* 检查下方两个色块（竖向排列） */
   .diligence-actions {
     grid-column: 1 / 2;
@@ -944,6 +952,10 @@
                 markerWidth="7" markerHeight="7" orient="auto-start-reverse">
           <path d="M 0 0 L 10 5 L 0 10 z" fill="#c2410c"/>
         </marker>
+        <marker id="goodsArrow" viewBox="0 0 10 10" refX="9" refY="5"
+                markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+          <path d="M 0 0 L 10 5 L 0 10 z" fill="#2563eb"/>
+        </marker>
       </defs>
     </svg>
 
@@ -961,28 +973,6 @@
             </div>
           </div>
         </div>
-
-        <div class="role-card stage">
-          <div class="role-head"><span>商品力 · 用户痛点</span></div>
-          <div class="role-body">
-            <div class="lane stage-lane done">
-              <span class="stage-tag done">H1 已完成</span>
-              <div class="lane-items">
-                <div><b>行业化商品标签</b>：持续推进标签引入，推动腾飞作用于商品层面</div>
-                <div><b>需求强化</b>：通过应季品 / 造节，为弱功效类商品强化用户需求</div>
-              </div>
-            </div>
-            <div class="lane stage-lane todo">
-              <span class="stage-tag todo">H2 重点</span>
-              <div class="lane-items">
-                <div><b>强功效赛道</b>：刻画「功效 / 痛点 → 商品特征」，把特征沉淀为可用于选品、投放与审核的标签</div>
-              </div>
-            </div>
-            <div class="stage-foot">
-              <b>演进主线：</b>H1 以标签基建 + 节点需求牵引解决"弱功效品卖什么"；H2 转向强功效品，把痛点与商品特征精准对齐。
-            </div>
-          </div>
-        </div>
       </div>
     </div>
 
@@ -997,7 +987,7 @@
       <span class="mf-times">×</span>
       <div class="mf-group">
         <span class="mf-paren">(</span>
-        <a href="#sec-ecpm" class="mf-term mf-goods">
+        <a href="#sec-ecpm" class="mf-term mf-goods" id="mfGoods">
           <span class="mf-term-name">商品力</span>
           <span class="mf-term-sub">用户痛点 · 商品呈现 · 信任力 · 交易机制</span>
         </a>
@@ -1058,6 +1048,30 @@
       </div>
     </div>
 
+    <!-- 商品力 · 用户痛点（与勤奋度齐平） -->
+    <div class="pain-col" id="painCol">
+      <div class="role-card stage">
+        <div class="role-head"><span>商品力 · 用户痛点</span></div>
+        <div class="role-body">
+          <div class="lane stage-lane done">
+            <span class="stage-tag done">H1 已完成</span>
+            <div class="lane-items">
+              <div><b>行业化商品标签</b>：持续推进标签引入，推动腾飞作用于商品层面</div>
+              <div><b>需求强化</b>：通过应季品 / 造节，为弱功效类商品强化用户需求</div>
+            </div>
+          </div>
+          <div class="lane stage-lane todo">
+            <span class="stage-tag todo">H2 重点</span>
+            <div class="lane-items">
+              <div><b>强功效赛道</b>：刻画「功效 / 痛点 → 商品特征」，把特征沉淀为可用于选品、投放与审核的标签</div>
+            </div>
+          </div>
+          <div class="stage-foot">
+            <b>演进主线：</b>H1 以标签基建 + 节点需求牵引解决"弱功效品卖什么"；H2 转向强功效品，把痛点与商品特征精准对齐。
+          </div>
+        </div>
+      </div>
+    </div>
   </div>
 
   <div class="info">💡 点击任一色块跳转到对应详情页（链接待你提供）</div>
@@ -1188,9 +1202,7 @@
   function drawProbLink() {
     const svg = document.getElementById('probLink');
     const host = document.querySelector('.formula');
-    const a = document.getElementById('mfProb');
-    const b = document.getElementById('sec-prob');
-    if (!svg || !host || !a || !b) return;
+    if (!svg || !host) return;
 
     svg.setAttribute('width', host.offsetWidth);
     svg.setAttribute('height', host.offsetHeight);
@@ -1206,7 +1218,14 @@
       };
     };
 
-    const s = rect(a), e = rect(b);
+    link('mfProb', 'sec-prob', '#c2410c', 'probArrow', 'H1 已完成');
+    link('mfGoods', 'painCol', '#2563eb', 'goodsArrow', '');
+
+    function link(fromId, toId, color, marker, label) {
+      const a = document.getElementById(fromId);
+      const b = document.getElementById(toId);
+      if (!a || !b) return;
+      const s = rect(a), e = rect(b);
     const x1 = s.cx, y1 = s.b + 2;
     const x2 = e.cx, y2 = e.t - 3;
     const midY = (y1 + y2) / 2;
@@ -1229,12 +1248,13 @@
     p.setAttribute('class', 'prob-line');
     p.setAttribute('d', d);
     p.setAttribute('fill', 'none');
-    p.setAttribute('stroke', '#c2410c');
+    p.setAttribute('stroke', color);
     p.setAttribute('stroke-width', '2.5');
     p.setAttribute('stroke-linecap', 'round');
-    p.setAttribute('marker-end', 'url(#probArrow)');
+    p.setAttribute('marker-end', 'url(#' + marker + ')');
     svg.appendChild(p);
 
+    if (!label) return;
     const t = document.createElementNS(ns, 'text');
     t.setAttribute('class', 'prob-line');
     t.setAttribute('x', (x1 + x2) / 2);
@@ -1242,12 +1262,13 @@
     t.setAttribute('text-anchor', 'middle');
     t.setAttribute('font-size', '13');
     t.setAttribute('font-weight', '700');
-    t.setAttribute('fill', '#c2410c');
+    t.setAttribute('fill', color);
     t.setAttribute('stroke', '#f8fafc');
     t.setAttribute('stroke-width', '4');
     t.setAttribute('paint-order', 'stroke');
-    t.textContent = 'H1 已完成';
+    t.textContent = label;
     svg.appendChild(t);
+    }
   }
 
   window.addEventListener('load', drawProbLink);
