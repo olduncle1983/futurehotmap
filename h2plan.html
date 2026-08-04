@@ -500,6 +500,12 @@
     text-align: center;
   }
 
+  /* 商品力 · 商品引入（位于商品力色块上方，与之对齐） */
+  .goods-col {
+    grid-column: 2 / 3;
+    align-self: end;
+  }
+
   /* 商品力 · 用户痛点（与勤奋度同排，位于商品力色块下方） */
   .pain-col {
     grid-column: 2 / 3;
@@ -959,8 +965,8 @@
       </defs>
     </svg>
 
-    <!-- 商品力 列 -->
-    <div class="col">
+    <!-- 商品力 列（与公式中的商品力色块对齐） -->
+    <div class="col goods-col">
       <div class="roles">
         <div class="role-card stage">
           <div class="role-head"><span>商品力 · 商品引入</span></div>
