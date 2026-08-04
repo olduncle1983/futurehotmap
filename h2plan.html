@@ -299,6 +299,42 @@
     color: #7c2d12;
   }
   .lane-note-act b { color: #c2410c; font-weight: 700; }
+
+  /* H1 → H2 阶段卡（商品力） */
+  .role-card.stage .role-head { background: #0f766e; }
+  .stage-lane {
+    padding: 10px 12px;
+    border-radius: 6px;
+    border-left: 3px solid;
+  }
+  .stage-lane.done { background: #f0fdf4; border-left-color: #16a34a; }
+  .stage-lane.todo { background: #fff7ed; border-left-color: var(--accent); }
+  .stage-lane + .stage-lane { margin-top: 10px; }
+  .stage-tag {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 800;
+    padding: 2px 10px;
+    border-radius: 999px;
+    margin-bottom: 6px;
+    letter-spacing: 0.5px;
+  }
+  .stage-tag.done { background: #dcfce7; color: #15803d; border: 1px solid #86efac; }
+  .stage-tag.todo { background: #ffedd5; color: #c2410c; border: 1px solid #fdba74; }
+  .stage-lane .lane-items { padding-left: 4px; }
+  .stage-lane .lane-items div::before { background: #16a34a; }
+  .stage-lane.todo .lane-items div::before { background: var(--accent); }
+  .stage-lane .lane-items b { color: var(--text); font-weight: 700; }
+  .stage-foot {
+    margin-top: 10px;
+    font-size: 11px;
+    line-height: 1.6;
+    color: #64748b;
+    padding: 6px 8px;
+    background: #f8fafc;
+    border-left: 2px solid #cbd5e1;
+    border-radius: 4px;
+  }
   .lane-items div {
     position: relative;
     padding: 2px 0 2px 10px;
@@ -1062,6 +1098,29 @@
                 <div>通过落地页 / 直播间 / 达人溯源提及产业带 / 老字号，测试 CVR 的变化</div>
                 <div>推动微信小店把特殊商品标识做得更明显</div>
               </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="role-card stage">
+          <div class="role-head"><span>商品力 · H1 已完成 → H2 重点</span></div>
+          <div class="role-body">
+            <div class="lane stage-lane done">
+              <span class="stage-tag done">H1 已完成</span>
+              <div class="lane-items">
+                <div><b>AI 选品持续迭代</b>：模型不断迭代，带动商品引入规模提升</div>
+                <div><b>用户痛点 · 商品标签</b>：持续推进行业化商品标签引入，推动腾飞作用于商品层面</div>
+                <div><b>用户需求强化</b>：通过应季品 / 造节，为弱功效类商品强化用户需求</div>
+              </div>
+            </div>
+            <div class="lane stage-lane todo">
+              <span class="stage-tag todo">H2 重点</span>
+              <div class="lane-items">
+                <div><b>强功效赛道</b>：刻画「功效 / 痛点 → 商品特征」，把特征沉淀为可用于选品、投放与审核的标签</div>
+              </div>
+            </div>
+            <div class="stage-foot">
+              <b>演进主线：</b>H1 解决"引入量"与"弱功效品的需求牵引"；H2 转向"强功效品的特征刻画"，让痛点与商品可精准对齐。
             </div>
           </div>
         </div>
