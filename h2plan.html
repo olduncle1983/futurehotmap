@@ -597,134 +597,7 @@
     vertical-align: super;
     opacity: 0.7;
   }
-  .fp-mask {
-    position: fixed;
-    inset: 0;
-    background: rgba(15, 23, 42, 0.55);
-    display: none;
-    align-items: center;
-    justify-content: center;
-    padding: 28px;
-    z-index: 10000;
-  }
-  .fp-mask.show { display: flex; }
-  .fp-modal {
-    background: #F7F5EE;
-    border-radius: 16px;
-    width: 100%;
-    max-width: 1320px;
-    max-height: 90vh;
-    overflow: auto;
-    box-shadow: 0 24px 70px rgba(0,0,0,0.3);
-    padding: 20px 22px 24px;
-  }
-  .fp-head {
-    display: flex;
-    align-items: flex-start;
-    justify-content: space-between;
-    gap: 16px;
-    margin-bottom: 16px;
-  }
-  .fp-title { font-size: 19px; font-weight: 800; color: var(--text-primary); letter-spacing: 0.5px; }
-  .fp-sub { font-size: 12px; color: var(--text-muted); margin-top: 4px; }
-  .fp-close {
-    flex-shrink: 0;
-    width: 30px; height: 30px;
-    border: 1px solid #E2E8F0;
-    background: #fff;
-    border-radius: 8px;
-    font-size: 17px;
-    color: var(--text-secondary);
-    cursor: pointer;
-    line-height: 1;
-  }
-  .fp-close:hover { background: #F1F5F9; }
-  .fp-grid {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 14px;
-  }
-  .fp-card {
-    background: #fff;
-    border-radius: 12px;
-    padding: 16px 14px 14px;
-    border-top: 4px solid var(--fp-c);
-    box-shadow: 0 4px 16px rgba(0,0,0,0.06);
-    display: flex;
-    flex-direction: column;
-  }
-  .fp-goods   { --fp-c: #2563EB; --fp-bg: #EFF6FF; }
-  .fp-content { --fp-c: #7C3AED; --fp-bg: #F5F3FF; }
-  .fp-ops     { --fp-c: #16A34A; --fp-bg: #F0FDF4; }
-  .fp-invest  { --fp-c: #EA580C; --fp-bg: #FFF7ED; }
-  .fp-card-head { display: flex; align-items: center; gap: 10px; margin-bottom: 12px; }
-  .fp-icon {
-    width: 34px; height: 34px;
-    display: flex; align-items: center; justify-content: center;
-    background: var(--fp-c);
-    border-radius: 9px;
-    font-size: 16px;
-  }
-  .fp-name { font-size: 18px; font-weight: 800; color: var(--text-primary); }
-  .fp-en { font-size: 9.5px; font-weight: 700; color: var(--fp-c); letter-spacing: 1px; margin-top: 1px; }
-  .fp-claim {
-    font-size: 11.5px;
-    line-height: 1.6;
-    color: var(--text-secondary);
-    background: var(--fp-bg);
-    border-radius: 8px;
-    padding: 9px 11px;
-  }
-  .fp-claim b { color: var(--fp-c); font-weight: 700; }
-  .fp-label {
-    font-size: 10px;
-    font-weight: 700;
-    color: var(--text-muted);
-    margin: 12px 0 8px;
-    padding-left: 6px;
-    border-left: 2px solid var(--fp-c);
-    letter-spacing: 0.5px;
-  }
-  .fp-list { list-style: none; display: flex; flex-direction: column; gap: 8px; flex: 1; }
-  .fp-list li {
-    counter-increment: fp;
-    position: relative;
-    background: #FCFCFA;
-    border: 1px solid #EEEAE0;
-    border-radius: 8px;
-    padding: 8px 10px 8px 32px;
-  }
-  .fp-list { counter-reset: fp; }
-  .fp-list li::before {
-    content: counter(fp);
-    position: absolute;
-    left: 9px; top: 9px;
-    width: 16px; height: 16px;
-    background: var(--fp-bg);
-    color: var(--fp-c);
-    border: 1px solid var(--fp-c);
-    border-radius: 50%;
-    font-size: 9.5px;
-    font-weight: 800;
-    display: flex; align-items: center; justify-content: center;
-  }
-  .fp-list li b { display: block; font-size: 12px; font-weight: 700; color: var(--fp-c); }
-  .fp-list li span { display: block; font-size: 10px; color: var(--text-muted); line-height: 1.5; margin-top: 2px; }
-  .fp-deliver {
-    margin-top: 12px;
-    font-size: 10px;
-    line-height: 1.55;
-    color: var(--fp-c);
-    background: var(--fp-bg);
-    border: 1px dashed var(--fp-c);
-    border-radius: 8px;
-    padding: 8px 10px;
-    font-weight: 700;
-  }
-  @media (max-width: 1100px) {
-    .fp-grid { grid-template-columns: repeat(2, 1fr); }
-  }
-  @media print { .fp-mask { display: none !important; } }
+
 
   /* ============ 小屏适配（预览用，导出时按1200 计算） ============ */
   @media (max-width: 900px) {
@@ -1211,7 +1084,7 @@
           <div class="event-header">
             <span class="badge badge-h1">H1 已完成</span>
           </div>
-          <div class="event-title event-title-plain">手动完成部分客户<a class="hl link-4f" href="#" data-open4f="1">四力诊断</a>标杆案例</div>
+          <div class="event-title event-title-plain">手动完成部分客户<a class="hl link-4f" href="https://danniewowrich.github.io/biz-diagnosis-scale/" target="_blank" rel="noopener">四力诊断</a>标杆案例</div>
           <div class="event-desc">完成<span class="hl">公转私的四种路径</span>，其中2 个链路开启测试</div>
         </div>
 
@@ -1219,7 +1092,7 @@
           <div class="event-header">
             <span class="badge badge-h2">H2 重点</span>
           </div>
-          <div class="event-title event-title-plain">联动<span class="hl">经营平台工具</span>完成全域数据的引入和产品能力建设，提升<a class="hl link-4f" href="#" data-open4f="1">四力诊断能力</a></div>
+          <div class="event-title event-title-plain">联动<span class="hl">经营平台工具</span>完成全域数据的引入和产品能力建设，提升<a class="hl link-4f" href="https://danniewowrich.github.io/biz-diagnosis-scale/" target="_blank" rel="noopener">四力诊断能力</a></div>
           <div class="event-desc">联动<span class="hl">营销云产品</span>交付商家私域经营工具，通过赋能私域经营和全域数据反哺撬动广告预算提收；同时配合<span class="hl">经营平台工具</span>将全域数据转化为<span class="hl">公司级联动能力</span>，向客户提供一整套完善的经营诊断服务</div>
         </div>
 
@@ -1278,99 +1151,6 @@
     <span>H1 复盘 &amp; H2 规划 · 内部汇报</span>
   </footer>
 
-</div>
-
-<!-- ============ 四力诊断 · 详情浮层 ============ -->
-<div class="fp-mask" id="fourforce-modal" contenteditable="false">
-  <div class="fp-modal">
-    <div class="fp-head">
-      <div>
-        <div class="fp-title">四力诊断 · 客户经营诊断体系</div>
-        <div class="fp-sub">商品力 · 内容力 · 经营力 · 投放力 —— 四个视角一次看清客户经营现状</div>
-      </div>
-      <button class="fp-close" type="button" aria-label="关闭">×</button>
-    </div>
-
-    <div class="fp-grid">
-
-      <div class="fp-card fp-goods">
-        <div class="fp-card-head">
-          <span class="fp-icon">🛒</span>
-          <div>
-            <div class="fp-name">商品力</div>
-            <div class="fp-en">WHAT · 卖什么</div>
-          </div>
-        </div>
-        <div class="fp-claim">帮您把 <b>货盘结构、爆品选品、产品背书</b> 一次看清</div>
-        <div class="fp-label">诊断维度</div>
-        <ol class="fp-list">
-          <li><b>货盘金字塔</b><span>调性 / 引流 / 爆品 / 利润品 结构诊断</span></li>
-          <li><b>爆品心智占位</b><span>大单品塑造 · 明星代言 · 场景绑定</span></li>
-          <li><b>产品背书体系</b><span>产地 / 检测 / 权威 / 成分 五张背书牌</span></li>
-          <li><b>节令拓品洞察</b><span>节令品类地图 · 拓品优先级</span></li>
-        </ol>
-        <div class="fp-deliver">📊 交付物：货盘金字塔图 + 节令品类地图 + 五牌背书清单</div>
-      </div>
-
-      <div class="fp-card fp-content">
-        <div class="fp-card-head">
-          <span class="fp-icon">💬</span>
-          <div>
-            <div class="fp-name">内容力</div>
-            <div class="fp-en">HOW TO SAY · 怎么说</div>
-          </div>
-        </div>
-        <div class="fp-claim">帮您把 <b>创作者矩阵、卖点分层、内容评估</b> 变成可复制方法</div>
-        <div class="fp-label">诊断维度</div>
-        <ol class="fp-list">
-          <li><b>卖点四步法</b><span>定卖点 → 匹配背书 → 分层内容 → 三级评估</span></li>
-          <li><b>创作者矩阵金字塔</b><span>头部 / 腰部 / KOC 三级配比诊断</span></li>
-          <li><b>本地化黄金脚本</b><span>修内功 · 达人三段法（互选 → 带货）</span></li>
-          <li><b>三级评估体系</b><span>L1 勤奋度 / L2 种草力 / L3 转化力</span></li>
-        </ol>
-        <div class="fp-deliver">📊 交付物：创作者矩阵图 + 卖点分层表 + 三级评估指标卡</div>
-      </div>
-
-      <div class="fp-card fp-ops">
-        <div class="fp-card-head">
-          <span class="fp-icon">🏪</span>
-          <div>
-            <div class="fp-name">经营力</div>
-            <div class="fp-en">HOW TO SELL · 怎么卖</div>
-          </div>
-        </div>
-        <div class="fp-claim">帮您把 <b>店铺、直播、大场、公私域</b> 打通经营抓手</div>
-        <div class="fp-label">诊断维度</div>
-        <ol class="fp-list">
-          <li><b>三环经营诊断</b><span>活动 · 货架 · 节点 三环联动</span></li>
-          <li><b>矩阵三定重构</b><span>定分工 · 定内容 · 定评估</span></li>
-          <li><b>直播间自检法</b><span>装修 5 项 + 静音 3 秒法 快速诊断</span></li>
-          <li><b>公私域联动模型</b><span>私域反哺公域 · ROI 增量路径</span></li>
-        </ol>
-        <div class="fp-deliver">📊 交付物：直播间角色卡 + 月度大场日历 + 公私域联动图</div>
-      </div>
-
-      <div class="fp-card fp-invest">
-        <div class="fp-card-head">
-          <span class="fp-icon">🚀</span>
-          <div>
-            <div class="fp-name">投放力</div>
-            <div class="fp-en">HOW TO ACQUIRE · 怎么获客</div>
-          </div>
-        </div>
-        <div class="fp-claim">帮您把 <b>素材、智投、版位、ROI</b> 转化为收入增量</div>
-        <div class="fp-label">诊断维度</div>
-        <ol class="fp-list">
-          <li><b>勤奋度体检</b><span>素材量 · 智投占比 · 版位结构</span></li>
-          <li><b>智投三阶跃迁</b><span>1:1 复制 → 双链路 → 智投 70%</span></li>
-          <li><b>付费工具组合</b><span>微信豆 · 小店广告 · ADQ 三剑合璧</span></li>
-          <li><b>营销场景表达</b><span>单品 · 多品 · IP 营销 场景化投放</span></li>
-        </ol>
-        <div class="fp-deliver">📊 交付物：adata 勤奋度诊断卡 + 三阶行动清单</div>
-      </div>
-
-    </div>
-  </div>
 </div>
 
 <!-- ============ 导出按钮 ============ -->
@@ -1514,19 +1294,6 @@
   });
 })();
 
-// === 四力诊断浮层 ===
-(function initFourForce() {
-  const mask = document.getElementById('fourforce-modal');
-  if (!mask) return;
-  const open = () => mask.classList.add('show');
-  const close = () => mask.classList.remove('show');
-  document.querySelectorAll('[data-open4f]').forEach(el => {
-    el.addEventListener('click', e => { e.preventDefault(); open(); });
-  });
-  mask.querySelector('.fp-close')?.addEventListener('click', close);
-  mask.addEventListener('click', e => { if (e.target === mask) close(); });
-  document.addEventListener('keydown', e => { if (e.key === 'Escape') close(); });
-})();
 </script>
 
 
