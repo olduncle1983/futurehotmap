@@ -1251,9 +1251,9 @@
 
     try {
       const html2canvas = await loadH2C();
-      // 3840×2160 目标：容器约1200 宽 → scale ≈ 3.2
+      // 4K 宽度目标：按实际容器宽动态计算 scale（保证长边≈3840）
       const canvas = await html2canvas(target, {
-        scale: 3.2,
+        scale: Math.max(2, Math.min(4, 3840 / target.scrollWidth)),
         useCORS: true,
         backgroundColor: '#FFFFFF',
         logging: false,
