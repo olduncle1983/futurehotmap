@@ -348,6 +348,13 @@
     line-height: 1.55;
     margin-top: 6px;
   }
+  /* 标题按正文规格显示（与下一行 desc 一致） */
+  .event-title.event-title-plain {
+    font-size: 12px;
+    font-weight: 400;
+    color: var(--text-secondary);
+    line-height: 1.55;
+  }
   .event-desc .hl {
     color: var(--force-invest);
     font-weight: 700;
@@ -355,6 +362,11 @@
   .col-goods .event-desc .hl { color: var(--force-goods); }
   .col-content .event-desc .hl { color: var(--force-content); }
   .col-ops .event-desc .hl { color: var(--force-ops); }
+  /* 正文规格标题内的高亮，与 desc 中的高亮一致 */
+  .event-title-plain .hl { color: var(--force-invest); font-weight: 700; }
+  .col-goods .event-title-plain .hl { color: var(--force-goods); }
+  .col-content .event-title-plain .hl { color: var(--force-content); }
+  .col-ops .event-title-plain .hl { color: var(--force-ops); }
 
   /* 状态徽章 */
   .badge {
@@ -966,7 +978,7 @@
           <div class="event-header">
             <span class="badge badge-h1">H1 已完成</span>
           </div>
-          <div class="event-title">手动完成部分客户<span class="hl">四力诊断</span>标杆案例</div>
+          <div class="event-title event-title-plain">手动完成部分客户<span class="hl">四力诊断</span>标杆案例</div>
           <div class="event-desc">完成<span class="hl">公转私的四种路径</span>，其中2 个链路开启测试</div>
         </div>
 
