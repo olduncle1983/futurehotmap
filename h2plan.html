@@ -490,6 +490,33 @@
     padding: 1px 7px;
   }
   .proof-val { color: var(--text-secondary); }
+
+  /* 经营力：两个抓手 */
+  .ops-lever-hint {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 8px 10px;
+    background: var(--force-ops-bg);
+    border: 1px dashed #FDBA74;
+    border-radius: 8px;
+    font-size: 11px;
+    font-weight: 700;
+  }
+  .ops-lever-hint .lever-chip {
+    padding: 2px 8px;
+    background: #FFFFFF;
+    color: var(--force-ops);
+    border: 1px solid #FED7AA;
+    border-radius: 4px;
+    letter-spacing: 0.3px;
+  }
+  .ops-lever-hint .lever-plus {
+    color: var(--force-ops);
+    font-size: 14px;
+    font-weight: 400;
+  }
   .event.event-weak::after,
   .event.event-strong::after {
     content: '';
@@ -942,6 +969,13 @@
           </div>
           <div class="event-title">提升经营效率 · 做好<span style="color:#D97706">公私域联动</span></div>
           <div class="event-desc">联动<span class="hl">营销云产品</span>交付商家私域经营工具，通过赋能私域经营和全域数据反哺撬动广告预算提收；同时配合<span style="color: rgb(234, 88, 12); font-weight: 700; background-color: initial">经营平台工具</span><span style="background-color: initial">将全域据转化为</span><span class="hl" style="background-color: initial">公司级联动能力</span><span style="background-color: initial">，向客户提供一整套完善的经营诊断服务</span></div>
+        </div>
+
+        <!-- 两个抓手 -->
+        <div class="ops-lever-hint">
+          <span class="lever-chip">四力优化</span>
+          <span class="lever-plus">+</span>
+          <span class="lever-chip">公私域联动</span>
         </div>
 
       </div>
