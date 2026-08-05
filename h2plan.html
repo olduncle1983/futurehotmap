@@ -246,7 +246,7 @@
   /* ============ 主体布局（两区：对齐组 + 经营力） ============ */
   .main-grid {
     display: grid;
-    grid-template-columns: 2fr 1fr;
+    grid-template-columns: 2.7fr 1fr;
     gap: 14px;
     padding: 20px 40px 24px;
   }
@@ -459,7 +459,7 @@
   }
   .align-inner {
     display: grid;
-    grid-template-columns: 1.35fr 1fr;
+    grid-template-columns: 2fr 1fr;
     gap: 12px;
   }
   .align-inner > .force-col {
@@ -618,7 +618,7 @@
   }
   .goods-two-col {
     display: grid;
-    grid-template-columns: 1fr 1.15fr;
+    grid-template-columns: 1.05fr 0.95fr 1.15fr;
     gap: 10px;
     flex: 1;
   }
@@ -631,6 +631,65 @@
     display: flex;
     flex-direction: column;
     gap: 10px;
+  }
+
+  /* ============ 品类理解地图（2×2 矩阵） ============ */
+  .cat-map-card {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+  }
+  .cat-map {
+    position: relative;
+    flex: 1;
+    min-height: 176px;
+    margin-top: 6px;
+    background: #FCFCFA;
+    border: 1px solid #E7E3D7;
+    border-radius: 8px;
+  }
+  /* 十字轴 */
+  .cat-map::before,
+  .cat-map::after {
+    content: '';
+    position: absolute;
+    background: repeating-linear-gradient(to right, #D9D4C5 0 4px, transparent 4px 8px);
+  }
+  .cat-map::before { left: 8%; right: 8%; top: 50%; height: 1px; }
+  .cat-map::after {
+    top: 8%; bottom: 8%; left: 50%; width: 1px;
+    background: repeating-linear-gradient(to bottom, #D9D4C5 0 4px, transparent 4px 8px);
+  }
+  .cat-axis {
+    position: absolute;
+    font-size: 9.5px;
+    font-weight: 700;
+    color: var(--text-muted);
+    letter-spacing: 0.3px;
+    white-space: nowrap;
+  }
+  .cat-axis-top    { top: 3px; left: 50%; transform: translateX(-50%); }
+  .cat-axis-bottom { bottom: 3px; left: 50%; transform: translateX(-50%); }
+  .cat-axis-left   { left: 3px; top: 50%; transform: translateY(-50%); }
+  .cat-axis-right  { right: 3px; top: 50%; transform: translateY(-50%); }
+  .cat-dot {
+    position: absolute;
+    transform: translate(-50%, -50%);
+    font-size: 10.5px;
+    font-weight: 700;
+    padding: 3px 8px;
+    border-radius: 999px;
+    white-space: nowrap;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.06);
+  }
+  .cat-dot-strong { background: #FFF7ED; color: #C2410C; border: 1px solid #FDBA74; }
+  .cat-dot-mid    { background: #FEFCE8; color: #A16207; border: 1px solid #FDE68A; }
+  .cat-dot-weak   { background: #F0FDF4; color: #15803D; border: 1px solid #86EFAC; }
+  .cat-map-foot {
+    margin-top: 6px;
+    font-size: 10px;
+    line-height: 1.5;
+    color: var(--text-muted);
   }
 
   /* AI 洞察卡里的流程节点 */
@@ -847,17 +906,37 @@
           </div>
           <div class="force-body">
 
-            <!-- 两步走小提示 -->
+            <!-- 三步走小提示 -->
             <div class="goods-step-hint">
-              <span class="step-chip">第一步 · AI 洞察</span>
+              <span class="step-chip">第一步 · 品类理解</span>
               <span class="step-arrow">→</span>
-              <span class="step-chip">第二步 · 分类型提效</span>
+              <span class="step-chip">第二步 · AI 洞察</span>
+              <span class="step-arrow">→</span>
+              <span class="step-chip">第三步 · 分类型提效</span>
             </div>
 
-            <!-- 内部两列：左 AI 洞察（纵向宽卡）+右 分类型提效（上下 2 卡） -->
+            <!-- 内部三列：品类理解地图 + AI 洞察 + 分类型提效（上下 2 卡） -->
             <div class="goods-two-col">
 
-              <!-- 左：AI 洞察（纵向） -->
+              <!-- 左：品类理解地图（2×2 矩阵） -->
+              <div class="event cat-map-card">
+                <div class="event-title">品类理解地图</div>
+                <div class="cat-map">
+                  <span class="cat-axis cat-axis-top">强功效</span>
+                  <span class="cat-axis cat-axis-bottom">弱功效</span>
+                  <span class="cat-axis cat-axis-left">非标品</span>
+                  <span class="cat-axis cat-axis-right">标品</span>
+
+                  <span class="cat-dot cat-dot-strong" style="left:22%; top:20%">滋补品</span>
+                  <span class="cat-dot cat-dot-strong" style="left:78%; top:20%">膳食</span>
+                  <span class="cat-dot cat-dot-mid"    style="left:34%; top:50%">茶叶</span>
+                  <span class="cat-dot cat-dot-weak"   style="left:22%; top:80%">生鲜</span>
+                  <span class="cat-dot cat-dot-weak"   style="left:78%; top:80%">休闲</span>
+                </div>
+                <div class="cat-map-foot">过去沉淀的<b>品类业务理解</b>：以标品程度 × 功效强度定位赛道差异</div>
+              </div>
+
+              <!-- 中：AI 洞察（纵向） -->
               <div class="event goods-insight">
                 <div class="event-header">
                   <span class="badge badge-h1">H1 已完成</span>
@@ -867,6 +946,9 @@
     基于 AI <span class="hl">迭代食品饮料全赛道趋势洞察</span>，持续增加商品引入<br>
            基于商品属性分类为<b style="color:var(--force-goods)">弱功效与强功效</b>，推进<span class="hl">关键营销标签扶持</span>
           </div>
+                <div class="event-desc" style="border-top:1px dashed #E7E3D7; padding-top:6px">
+                  借助<span class="hl">AI 大语言模型</span>把品类级业务理解下钻到<b style="color:var(--force-goods)">单商品颗粒度</b>，建设<span class="hl">CPV 系统</span>，把业务理解翻译成<b style="color:var(--force-goods)">系统可用的语言</b>
+                </div>
     </div>
 
               <!-- 右：关键营销标签识别与扶持（上下 2 卡） -->
