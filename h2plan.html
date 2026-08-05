@@ -465,6 +465,11 @@
   .align-inner > .force-col {
     background: var(--bg-card);
   }
+  /* 经营力与对齐组内两力上下沿齐平（补偿对齐组的边框+内边距） */
+  .main-grid > .col-ops {
+    margin-top: 22px;
+    margin-bottom: 14px;
+  }
 
   /* 内容力子卡（上下两卡） */
   .content-sub-label {
@@ -580,6 +585,7 @@
   /* ============ 小屏适配（预览用，导出时按1200 计算） ============ */
   @media (max-width: 900px) {
     .main-grid { grid-template-columns: 1fr; }
+    .main-grid > .col-ops { margin-top: 0; margin-bottom: 0; }
     .align-inner { grid-template-columns: 1fr; }
     .formula-strip { flex-wrap: wrap; }
     .diligence-strip .diligence-grid { grid-template-columns: 1fr 1fr !important; }
